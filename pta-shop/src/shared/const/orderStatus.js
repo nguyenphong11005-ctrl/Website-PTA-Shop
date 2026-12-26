@@ -4,11 +4,12 @@ export const ORDER_STATUS = {
   CONFIRMED: "Đã xác nhận",
   PREPARING: "Đang chuẩn bị",
   PACKED: "Đã đóng gói",
-  SHIPPING: "Đang giao",
+  SHIPPING: "Đang giao hàng",
   COMPLETED: "Hoàn thành",
   EXPIRED: "Hết hạn",
   CANCELLED: "Đã hủy",
-  RETURNED: "Hoàn hàng",
+  RETURN_REQUESTED: "Yêu cầu hoàn hàng",
+  RETURNED: "Đã trả hàng",
 };
 
 // Khách tự hủy được khi đơn chưa giao cho hãng

@@ -1,0 +1,23 @@
+@use "../../shared/styles/variables" as v;
+
+.layout {
+  // Cỡ nhãn trạng thái ở trang quản trị, OrderStatusTag đọc hai biến này
+  --tag-font-size: 12px;
+  --tag-padding: 4px 10px;
+
+  color: v.$color-text;
+  font-size: 14px;
+  line-height: 1.55;
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 17px;
+  }
+
+  h3 {
+    font-size: 15px;
+  }
+}

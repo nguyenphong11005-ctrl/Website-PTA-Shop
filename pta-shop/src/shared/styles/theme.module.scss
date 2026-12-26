@@ -1,0 +1,39 @@
+@use "variables" as v;
+
+// Đưa biến SCSS sang theme.js
+:export {
+  primary: v.$color-primary;
+  primaryHover: v.$color-primary-hover;
+  heading: v.$color-heading;
+  text: v.$color-text;
+  soft: v.$color-soft;
+  inputBorder: v.$color-input-border;
+  checkBorder: v.$color-check-border;
+  error: v.$color-error;
+  errorSoft: v.$color-error-soft;
+  success: v.$color-success;
+  successSoft: v.$color-success-soft;
+  warningSoft: v.$color-warning-soft;
+  infoSoft: v.$color-info-soft;
+  noteSuccessText: v.$note-success-text;
+  noteWarningText: v.$note-warning-text;
+  noteErrorText: v.$note-error-text;
+  fontBody: v.$font-body;
+
+  clientBorder: v.$color-border;
+  clientMuted: v.$color-muted;
+  clientWarning: v.$color-warning;
+  clientButtonBorder: v.$color-button-border;
+  clientButtonDisabled: v.$color-button-disabled;
+  clientButtonDisabledText: v.$color-button-disabled-text;
+
+  adminBackground: v.$admin-color-background;
+  adminBorder: v.$admin-color-border;
+  adminMuted: v.$admin-color-muted;
+  adminWarning: v.$admin-color-warning;
+  adminInfo: v.$admin-color-info;
+  adminButtonBorder: v.$admin-color-button-border;
+  adminButtonDisabled: v.$admin-color-button-disabled;
+  adminButtonDisabledText: v.$admin-color-button-disabled-text;
+  adminNoteInfoText: v.$admin-note-info-text;
+}

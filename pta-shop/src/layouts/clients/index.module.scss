@@ -30,6 +30,37 @@
   }
 }
 
+.main {
+  h1 {
+    font-family: v.$font-heading;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1.25;
+
+    @media (min-width: v.$breakpoint-tablet) {
+      font-size: 40px;
+    }
+  }
+
+  h2 {
+    font-size: 21px;
+    font-weight: 400;
+    text-transform: uppercase;
+
+    @media (min-width: v.$breakpoint-tablet) {
+      font-size: 26px;
+    }
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  h4 {
+    font-size: 15px;
+  }
+}
+
 .footer {
   padding: v.$space;
   border-top: 1px solid v.$color-border;
