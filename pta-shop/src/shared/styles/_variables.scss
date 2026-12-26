@@ -1,4 +1,55 @@
-$color-primary: #8a4f5c;
-$color-border: #eee;
+// Dùng chung cho trang khách hàng và quản trị
+$color-primary: #534e4a;
+$color-primary-hover: #3e3a37;
+$color-heading: #111111;
+$color-text: #2b2927;
+$color-soft: #f0efeb;
+$color-input-border: #c9c6c1;
+$color-check-border: #a9a49e;
+$color-error: #c8322d;
+$color-error-soft: #fbe9e7;
+$color-success: #23783c;
+$color-success-soft: #e4f3e7;
+$color-warning-soft: #fbf0da;
+$color-info-soft: #e6eff7;
+
+// Chữ trên nhãn trạng thái
+$tag-success-text: #1c6331;
+$tag-warning-text: #7a4e07;
+$tag-info-text: #24507a;
+$tag-error-text: #9b2520;
+$tag-neutral-text: #55504b;
+
+// Chữ trong khung thông báo
+$note-success-text: #175529;
+$note-warning-text: #6b4506;
+$note-error-text: #8e1f1b;
+
+$font-body: "Be Vietnam Pro", Arial, sans-serif;
+$radius: 8px;
+$radius-large: 12px;
 $space: 16px;
 $breakpoint-tablet: 768px;
+
+// Riêng trang khách hàng
+$font-heading: "Lora", Georgia, serif;
+$color-border: #dedcd8;
+$color-muted: #75706b;
+$color-warning: #8a5a0b;
+$color-info: #2b5c8a;
+$color-button-border: #bdb9b4;
+$color-button-disabled: #e4e2de;
+$color-button-disabled-text: #75706b;
+$color-photo: #ebe8e3;
+
+// Riêng trang quản trị
+$admin-color-background: #f7f6f4;
+$admin-color-border: #e2dfdb;
+$admin-color-muted: #6f6a65;
+$admin-color-warning: #7a4e07;
+$admin-color-info: #24507a;
+$admin-color-button-border: #c5c1bb;
+$admin-color-button-disabled: #e8e5e1;
+$admin-color-button-disabled-text: #77716b;
+$admin-note-info-text: #1f4669;
+$admin-color-sidebar-system: #1f1c1a;

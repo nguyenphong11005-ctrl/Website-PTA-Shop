@@ -95,7 +95,7 @@ useEffect(() => {
 - Thao tác xóa, hủy phải xác nhận (`Popconfirm`, `Modal`); nút gửi có `loading` để không gửi hai lần.
 - Không ghi đè class nội bộ `.ant-`; dùng prop `className`, `classNames`, `styles`.
 - Không dùng prop đã bị thay thế: `Space direction` (dùng `orientation`), `destroyOnClose` (dùng `destroyOnHidden`), `Tabs.TabPane` (dùng `items`), `Button.Group` (dùng `Space.Compact`).
-- Đổi màu, font toàn web hoặc chữ tiếng Việt có sẵn cần `ConfigProvider`. Dự án chưa dùng, nên hỏi trước khi thêm.
+- Theme của Ant Design (màu, font, bo góc, chiều cao) nằm trong `src/shared/styles/theme.js`, đã gắn bằng `ConfigProvider` ở hai layout. Không thêm `ConfigProvider` hay đổi màu riêng ở từng trang.
 
 ## 8. SASS/SCSS
 
@@ -116,6 +116,29 @@ useEffect(() => {
   }
 }
 ```
+
+## 9. Quy chuẩn giao diện PTA
+
+Chỉ đổi màu và font trong `src/shared/styles/_variables.scss`; `theme.js` tự lấy từ đó qua `theme.module.scss`. Không gõ mã màu trực tiếp ở nơi khác. Hai khu vực dùng chung: màu chính, đỏ, xanh lá, các nền nhạt, chữ nội dung `$color-text`, chữ tiêu đề `$color-heading`, viền ô nhập `$color-input-border`, font Be Vietnam Pro, bo góc 8px, thẻ và hộp thoại 12px.
+
+| Khác nhau | Khách hàng | Quản trị |
+|---|---|---|
+| Khung thiết kế | 1440px, điện thoại 390px, đổi bố cục ở 768px | 1440px, thanh bên 252px, thanh trên 64px, lề nội dung 28px |
+| Chữ nội dung | 15px, giãn dòng 1.6 | 14px, giãn dòng 1.55 |
+| h1 | `$font-heading` (Lora), 40px, điện thoại 29px | Be Vietnam Pro, 24px |
+| h2 | 26px in hoa, điện thoại 21px | 17px |
+| h3 | 19px | 15px |
+| Nút, nút nhỏ | 46px, 38px (chữ 13.5px) | 40px, 34px (chữ 13px) |
+| Ô nhập | Cao 48px, bo góc 6px | Cao 42px, bo góc 8px |
+| Viền, chữ phụ | `$color-border`, `$color-muted` | `$admin-color-border`, `$admin-color-muted` |
+| Màu cảnh báo, thông tin | `$color-warning`, `$color-info` | `$admin-color-warning`, `$admin-color-info` |
+| Nền trang | Trắng | `$admin-color-background` |
+| Thông báo chung | Nền xám `$color-soft` | Nền xanh `$color-info-soft` |
+
+- Nút chính: `<Button type="primary">`; nút xóa, hủy: `<Button type="primary" danger>`; nút nhỏ: `size="small"`.
+- Thông báo: `<Alert type="success|warning|error|info" title="..." />`; nút bị khóa dùng prop `disabled`. Màu đã đặt sẵn, không tự đổi.
+- Cỡ chữ tiêu đề đã đặt sẵn trong hai layout, chỉ cần dùng đúng thẻ `h1`, `h2`, `h3`.
+- Trạng thái đơn hàng: `<OrderStatusTag status="SHIPPING" />` trong `src/shared/components/OrderStatusTag`, không tự viết chữ hay màu.
 
 ## Trước khi báo xong
 

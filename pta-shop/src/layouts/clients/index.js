@@ -1,17 +1,19 @@
+import { ConfigProvider } from "antd";
 import { Link, Outlet, NavLink } from "react-router";
+import { clientAlert, clientTheme } from "../../shared/styles/theme";
 import styles from "./index.module.scss";
 
 function ClientLayout() {
   const getNavClass = ({ isActive }) => (isActive ? styles.active : undefined);
   return (
-    <>
+    <ConfigProvider theme={clientTheme} alert={clientAlert}>
       <header className={styles.header}>
         <Link to="/" className={styles.logo}>
           PTA Shop
         </Link>
         <ul>
           <li>
-            <NavLink to="/aout" className={getNavClass}>
+            <NavLink to="/about" className={getNavClass}>
             About
           </NavLink>
           </li>
@@ -25,11 +27,11 @@ function ClientLayout() {
           </NavLink>
         </nav>
       </header>
-      <main>
+      <main className={styles.main}>
         <Outlet />
       </main>
       <footer className={styles.footer}>PTA Shop - Thời trang nữ</footer>
-    </>
+    </ConfigProvider>
   );
 }
 export default ClientLayout;

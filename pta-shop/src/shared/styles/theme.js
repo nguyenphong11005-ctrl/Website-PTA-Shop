@@ -1,0 +1,124 @@
+import colors from "./theme.module.scss";
+
+// Theme của Ant Design. Màu và font lấy từ _variables.scss, không gõ mã màu ở đây.
+const commonToken = {
+  colorPrimary: colors.primary,
+  colorPrimaryHover: colors.primaryHover,
+  colorPrimaryActive: colors.primaryHover,
+  colorLink: colors.primary,
+  colorLinkHover: colors.primaryHover,
+  colorText: colors.text,
+  colorTextHeading: colors.heading,
+  colorBorder: colors.inputBorder,
+  colorError: colors.error,
+  colorErrorBg: colors.errorSoft,
+  colorErrorBorder: colors.errorSoft,
+  colorSuccess: colors.success,
+  colorSuccessBg: colors.successSoft,
+  colorSuccessBorder: colors.successSoft,
+  colorWarningBg: colors.warningSoft,
+  colorWarningBorder: colors.warningSoft,
+  borderRadius: 8,
+  borderRadiusLG: 12,
+  fontFamily: colors.fontBody,
+};
+
+const commonAlert = { borderRadiusLG: 8 };
+
+const commonButton = {
+  primaryShadow: "none",
+  dangerShadow: "none",
+  defaultShadow: "none",
+  defaultColor: colors.heading,
+  fontWeight: 500,
+  borderRadiusLG: 8,
+  borderRadiusSM: 8,
+};
+
+const commonCheckbox = { colorBorder: colors.checkBorder, borderRadiusSM: 4 };
+const commonRadio = { colorBorder: colors.checkBorder };
+const clientInput = { borderRadius: 6 };
+
+// controlHeight là chiều cao ô nhập, chiều cao nút đặt riêng trong Button
+export const clientTheme = {
+  token: {
+    ...commonToken,
+    colorBorderSecondary: colors.clientBorder,
+    colorTextSecondary: colors.clientMuted,
+    colorWarning: colors.clientWarning,
+    colorInfo: colors.primary,
+    colorInfoBg: colors.soft,
+    colorInfoBorder: colors.soft,
+    controlHeight: 48,
+    controlHeightSM: 38,
+    fontSize: 15,
+  },
+  components: {
+    Alert: commonAlert,
+    Button: {
+      ...commonButton,
+      controlHeight: 46,
+      contentFontSizeSM: 13.5,
+      defaultBorderColor: colors.clientButtonBorder,
+      colorBgContainerDisabled: colors.clientButtonDisabled,
+      colorBorderDisabled: colors.clientButtonDisabled,
+      defaultBorderColorDisabled: colors.clientButtonDisabled,
+      colorTextDisabled: colors.clientButtonDisabledText,
+    },
+    Checkbox: { ...commonCheckbox, controlInteractiveSize: 20 },
+    Radio: { ...commonRadio, radioSize: 20 },
+    Input: clientInput,
+    InputNumber: clientInput,
+    Select: clientInput,
+    DatePicker: clientInput,
+  },
+};
+
+export const adminTheme = {
+  token: {
+    ...commonToken,
+    colorBorderSecondary: colors.adminBorder,
+    colorTextSecondary: colors.adminMuted,
+    colorWarning: colors.adminWarning,
+    colorInfo: colors.adminInfo,
+    colorInfoBg: colors.infoSoft,
+    colorInfoBorder: colors.infoSoft,
+    colorBgLayout: colors.adminBackground,
+    controlHeight: 42,
+    controlHeightSM: 34,
+    fontSize: 14,
+  },
+  components: {
+    Alert: commonAlert,
+    Button: {
+      ...commonButton,
+      controlHeight: 40,
+      contentFontSizeSM: 13,
+      defaultBorderColor: colors.adminButtonBorder,
+      colorBgContainerDisabled: colors.adminButtonDisabled,
+      colorBorderDisabled: colors.adminButtonDisabled,
+      defaultBorderColorDisabled: colors.adminButtonDisabled,
+      colorTextDisabled: colors.adminButtonDisabledText,
+    },
+    Checkbox: { ...commonCheckbox, controlInteractiveSize: 18 },
+    Radio: { ...commonRadio, radioSize: 18 },
+    Switch: { colorPrimary: colors.success, colorPrimaryHover: colors.success },
+  },
+};
+
+// Màu chữ và biểu tượng của Alert theo từng loại
+const getAlertConfig = (textColors) => ({
+  styles: ({ props }) => {
+    const color = textColors[props.type];
+    return color ? { icon: { color }, title: { color }, description: { color } } : {};
+  },
+});
+
+const alertTextColors = {
+  success: colors.noteSuccessText,
+  warning: colors.noteWarningText,
+  error: colors.noteErrorText,
+};
+
+export const clientAlert = getAlertConfig({ ...alertTextColors, info: colors.text });
+export const adminAlert = getAlertConfig({ ...alertTextColors, info: colors.adminNoteInfoText });
