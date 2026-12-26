@@ -1,4 +1,4 @@
-import { get, post, patch, del } from "./client";
+import { get, post, patch, del } from "../utils/client";
 // productApi.js: mẫu để viết orderApi.js, stockApi.js...
 export const getProductList = () => get("/products");
 export const createProduct = (data) => post("/products", data);
