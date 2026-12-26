@@ -22,4 +22,25 @@ export const ADMIN_MENU = [
       
     ],
   },
+
+   {
+    key: '/doanh thu2',
+    icon: <MailOutlined />,
+    label: 'Doanh thu',
+    children: [
+      { key: '/admin/doanhthu2', label: 'Option 1' },
+      
+    ],
+  },
+
+  {
+    key: '/doanh thu1',
+    icon: <MailOutlined />,
+    label: 'Báo cáo',
+    children: [
+      { key: '/admin/doanhthu1', label: 'Option 1' },
+      
+    ],
+  },
+  
 ];
