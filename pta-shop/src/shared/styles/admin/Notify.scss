@@ -1,0 +1,23 @@
+.notify {
+  box-shadow: var(--ant-box-shadow-secondary);
+  background-color: #fff;
+  border-radius: 5px;
+  min-width: 250px;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px;
+  }
+
+  &__body {
+    border: 1px solid #ddd;
+    max-height: 200px;
+    overflow-y: auto;
+    .ant-dropdown-menu {
+      box-shadow: none;
+    }
+  }
+}
