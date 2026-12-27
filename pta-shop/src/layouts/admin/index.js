@@ -1,29 +1,53 @@
-import { ConfigProvider, Layout, Menu } from "antd";
-import { Outlet, useLocation, useNavigate } from "react-router";
-import { ADMIN_MENU } from "../../shared/const/adminMenu";
-import { adminAlert, adminTheme } from "../../shared/styles/theme";
-import styles from "./index.module.scss";
+import { ConfigProvider, Layout } from "antd";
+import MenuSider from "../../shared/const/adminMenu";
+import { adminTheme } from "../../shared/styles/theme";
+import { MenuFoldOutlined, SearchOutlined } from "@ant-design/icons";
+import Notify from "./notify";
+import { useState } from "react";
+import "../../shared/styles/admin/admin.scss";
+import SearchAdmin from "./search";
+const { Footer, Sider, Content } = Layout;
 
 function AdminLayout() {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
+  
+  const [collapsed, setCollapsed] = useState(false);
+
+  const handleSearch = (value) => {
+    console.log("Từ khóa tìm kiếm:", value);
+    // Sau này bạn có thể lưu vào state, dispatch Redux hoặc gọi API tại đây
+  };
 
 return (
-    <ConfigProvider theme={adminTheme} alert={adminAlert}>
-      <Layout className={styles.layout} style={{ minHeight: "100vh" }}>
-        <Layout.Sider theme="light" breakpoint="lg" collapsedWidth={0}>
-          <Menu
-            mode="inline"
-            items={ADMIN_MENU}
-            selectedKeys={[pathname]}
-            onClick={({ key }) => navigate(key)}
-          />
-        </Layout.Sider>
-        <Layout.Content>
-          <Outlet />
-        </Layout.Content>
+    <Layout >
+      <ConfigProvider theme={adminTheme}>
+        <Sider className="layout-default__sider" theme="light" width={252} collapsed={collapsed}>
+          <div className={collapsed ? "sider-brand sider-brand--collapsed" : "sider-brand"}>
+            <span className="sider-brand__logo">{collapsed ? "PTA" : "PTA Shop"}</span>
+            {!collapsed && <span className="sider-brand__role">Quản trị</span>}
+          </div>
+          <MenuSider />
+        </Sider>
+      </ConfigProvider>
+      <Layout>
+        <header className="header">
+          <div className="header__nav">
+            <div className="header__nav-left">
+              <div className="header__nav--collapse" onClick={() => setCollapsed(!collapsed)}>
+                <MenuFoldOutlined />
+              </div>
+              <div className="header__nav--search">
+                <SearchAdmin onSearch={handleSearch}/>
+              </div>
+            </div>
+            <div className="header__nav-right">
+              <Notify />
+            </div>
+          </div>
+        </header>
+        <Content className="layout-default__content">Content</Content>
+        <Footer >Footer</Footer>
       </Layout>
-    </ConfigProvider>
+    </Layout>
   );
 }
 export default AdminLayout;

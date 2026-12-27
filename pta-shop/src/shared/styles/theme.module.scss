@@ -6,6 +6,7 @@
   primaryHover: v.$color-primary-hover;
   heading: v.$color-heading;
   text: v.$color-text;
+  white: v.$color-white;
   soft: v.$color-soft;
   inputBorder: v.$color-input-border;
   checkBorder: v.$color-check-border;
@@ -36,4 +37,8 @@
   adminButtonDisabled: v.$admin-color-button-disabled;
   adminButtonDisabledText: v.$admin-color-button-disabled-text;
   adminNoteInfoText: v.$admin-note-info-text;
+  adminSidebar: v.$admin-color-sidebar-system;
+  adminSidebarHover: v.$admin-color-sidebar-hover;
+  adminSidebarText: v.$admin-color-sidebar-text;
+  adminSidebarGroup: v.$admin-color-sidebar-group;
 }
