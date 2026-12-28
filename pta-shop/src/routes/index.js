@@ -34,11 +34,8 @@ import ContentForm from "../pages/admin/contents/form";
 import Website from "../pages/admin/website";
 import RolePermissions from "../pages/admin/role/permissions";
 import AuditLog from "../pages/admin/auditLog";
-import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
+import Profile from "../pages/admin/profile";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
-
-// Trang nào làm xong thì thay ComingSoon bằng component của trang đó
-const comingSoon = (title) => <ComingSoon title={title} />;
 
 const adminPages = [
   { path: "revenue", permission: "report.view", element: <Revenue /> },
@@ -72,7 +69,7 @@ const adminPages = [
   { path: "payment", permission: "bank_account.view", element: <InfoPayment /> },
   { path: "delivery", permission: "store_config.view", element: <Delivery /> },
   { path: "security", permission: "security.view", element: <Security /> },
-  { path: "profile", element: comingSoon("Hồ sơ cá nhân") },
+  { path: "profile", element: <Profile /> },
 ];
 
 export const routes = [
