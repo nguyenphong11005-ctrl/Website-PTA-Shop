@@ -1,0 +1,49 @@
+@use "../../../shared/styles/variables" as v;
+
+.admin-website {
+  &__tabs {
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid v.$admin-color-border;
+    border-radius: v.$radius-large;
+    background-color: v.$color-white;
+  }
+
+  &__empty {
+    margin-bottom: 12px;
+  }
+
+  &__last {
+    margin-bottom: 0;
+  }
+
+  &__preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 30px;
+    border-radius: 0 0 v.$radius-large v.$radius-large;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-size: 13px;
+
+    @media (min-width: 1100px) {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr;
+    }
+  }
+
+  &__preview-title {
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  &__logo {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 8px 11px;
+    border: 1px solid v.$color-white;
+    border-radius: v.$radius;
+    font-size: 19px;
+    line-height: 1;
+  }
+}
