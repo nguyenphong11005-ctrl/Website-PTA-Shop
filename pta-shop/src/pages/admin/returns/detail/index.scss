@@ -1,0 +1,43 @@
+@use "../../../../shared/styles/variables" as v;
+
+.admin-return-detail {
+  &__grid {
+    align-items: start;
+  }
+
+  &__description {
+    margin-block: 12px;
+  }
+
+  &__photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__photo {
+    display: grid;
+    place-content: center;
+    width: 120px;
+    height: 120px;
+    border: 1px dashed v.$color-check-border;
+    border-radius: v.$radius;
+    text-align: center;
+  }
+
+  &__progress {
+    margin-bottom: -20px;
+  }
+
+  &__decisions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__customer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
