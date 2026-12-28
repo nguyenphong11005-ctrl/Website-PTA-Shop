@@ -2,16 +2,16 @@ import ClientLayout from "../layouts/clients";
 import AdminLayout from "../layouts/admin";
 import NotFound from "../pages/NotFound";
 import HomePage from "../pages/customer/HomePage";
-import LoginAdmin from "../pages/admin/super-admin/login";
-import Accounts from "../pages/admin/super-admin/accounts";
-import Role from "../pages/admin/super-admin/role";
-import AccountPermissions from "../pages/admin/super-admin/accountPermissions";
-import InfoWeb from "../pages/admin/super-admin/info";
-import InfoPayment from "../pages/admin/super-admin/payment";
-import Delivery from "../pages/admin/super-admin/delivery";
-import Security from "../pages/admin/super-admin/security";
-import Dashboard from "../pages/admin/super-admin/dashboard";
-import Revenue from "../pages/admin/super-admin/revenue";
+import LoginAdmin from "../pages/admin/login";
+import Accounts from "../pages/admin/accounts";
+import Role from "../pages/admin/role";
+import AccountPermissions from "../pages/admin/accountPermissions";
+import InfoWeb from "../pages/admin/info";
+import InfoPayment from "../pages/admin/payment";
+import Delivery from "../pages/admin/delivery";
+import Security from "../pages/admin/security";
+import Dashboard from "../pages/admin/dashboard";
+import Revenue from "../pages/admin/revenue";
 
 export const routes = [
   // Trang đăng nhập đứng riêng, không dùng khung quản trị
@@ -31,51 +31,51 @@ export const routes = [
     ],
   },
 
-  //super-admin
+  // Khu quản trị
   {
-    path: "/super-admin",
+    path: "/admin",
     element: <AdminLayout />,
     children: [
       { index: true, element: <Dashboard /> },
       { path: "*", element: <NotFound /> },
       {
-        path:"/super-admin/dashboard",
+        path:"/admin/dashboard",
         element: <Dashboard />
       },
       {
-        path:"/super-admin/revenue",
+        path:"/admin/revenue",
         element: <Revenue />
       },
       {
-        path:"/super-admin/account",
+        path:"/admin/account",
         element: <Accounts />
       },
       {
-        path:"/super-admin/account/:id/permissions",
+        path:"/admin/account/:id/permissions",
         element: <AccountPermissions />
       },
       {
-        path:"/super-admin/role",
+        path:"/admin/role",
         element: <Role />
       },
       {
-        path:"/super-admin/info",
+        path:"/admin/info",
         element: <InfoWeb />
       },
       {
-        path:"/super-admin/payment",
+        path:"/admin/payment",
         element: <InfoPayment />
       },
       {
-        path:"/super-admin/delivery",
+        path:"/admin/delivery",
         element: <Delivery />
       },
       {
-        path:"/super-admin/security",
+        path:"/admin/security",
         element: <Security />
       }
     ],
   },
-  //end super-admin
+  // Hết khu quản trị
   
 ];

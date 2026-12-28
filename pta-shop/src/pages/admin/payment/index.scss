@@ -1,0 +1,36 @@
+@use "../../../shared/styles/variables" as v;
+
+.payment {
+  &__card {
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  &__card-title {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  &__method {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 10px;
+    border-bottom: 1px solid v.$admin-color-border;
+  }
+
+  &__method-info {
+    flex: 1;
+  }
+
+  &__method-name {
+    display: block;
+    font-weight: 500;
+  }
+
+  &__method-note {
+    display: block;
+    color: v.$admin-color-muted;
+    font-size: 12px;
+  }
+}

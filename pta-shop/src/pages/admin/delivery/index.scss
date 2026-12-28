@@ -1,0 +1,13 @@
+@use "../../../shared/styles/variables" as v;
+
+.delivery {
+  &__card {
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  &__card-title {
+    margin: 0;
+    font-size: 17px;
+  }
+}

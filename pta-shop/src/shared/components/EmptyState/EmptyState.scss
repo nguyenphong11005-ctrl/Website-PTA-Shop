@@ -1,0 +1,31 @@
+@use "../../styles/variables" as v;
+
+.empty-state {
+  padding: 56px 20px;
+  border: 1px solid v.$admin-color-border;
+  border-radius: v.$radius-large;
+  background-color: v.$color-white;
+  text-align: center;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background-color: v.$color-soft;
+    color: v.$color-primary;
+    font-size: 30px;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__description {
+    max-width: 420px;
+    margin: 8px auto 20px;
+    color: v.$admin-color-muted;
+  }
+}

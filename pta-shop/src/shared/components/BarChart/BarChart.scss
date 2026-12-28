@@ -1,0 +1,85 @@
+@use "../../styles/variables" as v;
+
+$chart-height: 220px;
+$label-height: 28px;
+
+.bar-chart {
+  display: flex;
+  gap: 10px;
+  padding-top: 18px;
+  color: v.$admin-color-muted;
+  font-size: 12px;
+
+  &--empty {
+    align-items: center;
+    justify-content: center;
+    min-height: $chart-height + $label-height;
+  }
+
+  &__axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: $chart-height;
+    text-align: right;
+  }
+
+  // Chữ nằm giữa vạch kẻ
+  &__tick {
+    height: 0;
+    line-height: 0;
+    white-space: nowrap;
+  }
+
+  &__bars {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(v.$admin-color-table-line 1px, transparent 1px);
+    background-repeat: repeat-y;
+    background-size: 100% calc($chart-height / 5);
+    list-style: none;
+  }
+
+  &__item {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  &__track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: $chart-height;
+    border-bottom: 1px solid v.$admin-color-button-border;
+  }
+
+  &__bar {
+    position: relative;
+    width: 45%;
+    max-width: 24px;
+    border-radius: 4px 4px 0 0;
+    background-color: v.$color-primary;
+  }
+
+  &__value {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    color: v.$color-heading;
+    font-weight: 500;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  // Nền trắng che vạch kẻ phía dưới trục
+  &__label {
+    display: block;
+    height: $label-height;
+    background-color: v.$color-white;
+    line-height: $label-height;
+  }
+}

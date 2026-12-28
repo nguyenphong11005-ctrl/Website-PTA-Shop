@@ -1,0 +1,26 @@
+@use "../../styles/variables" as v;
+
+.person-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__avatar {
+    flex: none;
+    background-color: v.$color-soft;
+    color: v.$color-heading;
+    font-weight: 500;
+  }
+
+  &__name {
+    display: block;
+    color: v.$color-heading;
+    font-weight: 500;
+  }
+
+  &__note {
+    display: block;
+    color: v.$admin-color-muted;
+    font-size: 12px;
+  }
+}
