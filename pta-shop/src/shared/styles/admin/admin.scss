@@ -261,3 +261,27 @@ $breakpoint-desktop: 1100px;
     border-top: 1px solid v.$admin-color-border !important;
   }
 }
+
+// Hai ô form trên một hàng
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: v.$space;
+
+  @media (min-width: v.$breakpoint-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Dòng tổng cuối khối
+.admin-total {
+  display: flex;
+  justify-content: space-between;
+  gap: v.$space;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid v.$admin-color-border;
+  color: v.$color-heading;
+  font-size: 16px;
+  font-weight: 500;
+}

@@ -16,6 +16,8 @@ import Revenue from "../pages/admin/revenue";
 import Products from "../pages/admin/products";
 import ProductForm from "../pages/admin/products/form";
 import Categories from "../pages/admin/categories";
+import Inventory from "../pages/admin/inventory";
+import InventoryReceipt from "../pages/admin/inventory/receipt";
 import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
 
@@ -34,8 +36,8 @@ const adminPages = [
   { path: "products/new", permission: "product.create", element: <ProductForm /> },
   { path: "products/:id", permission: "product.view", element: <ProductForm /> },
   { path: "categories", permission: "category.view", element: <Categories /> },
-  { path: "inventory", permission: "stock.view", element: comingSoon("Tồn kho") },
-  { path: "inventory/receipts/:id", permission: "stock.view", element: comingSoon("Phiếu nhập kho") },
+  { path: "inventory", permission: "stock.view", element: <Inventory /> },
+  { path: "inventory/receipts/:id", permission: "stock.view", element: <InventoryReceipt /> },
   { path: "promotions", permission: "promotion.view", element: comingSoon("Khuyến mãi") },
   { path: "customers", permission: "customer.view", element: comingSoon("Khách hàng") },
   { path: "customers/:id", permission: "customer.view", element: comingSoon("Chi tiết khách hàng") },
