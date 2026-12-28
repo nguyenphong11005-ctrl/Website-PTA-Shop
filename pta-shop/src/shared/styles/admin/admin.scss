@@ -213,3 +213,8 @@ $breakpoint-desktop: 1100px;
 .admin-td:last-child {
   padding-right: 20px !important;
 }
+
+// Ô chọn trên thanh lọc cao 40px, ô trong form giữ 42px
+.admin-sel {
+  height: 40px;
+}

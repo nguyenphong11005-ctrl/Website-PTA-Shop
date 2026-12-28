@@ -17,6 +17,9 @@ const tableConfig = {
   classNames: { header: { cell: "admin-th" }, body: { cell: "admin-td" } },
 };
 
+// Bảng và ô chọn chưa có dữ liệu thì hiện "—"
+const renderEmpty = () => <span className="admin-muted">—</span>;
+
 function SiderContent() {
   return (
     <>
@@ -35,7 +38,7 @@ function AdminLayout() {
   const [menuPath, setMenuPath] = useState("");
 
   return (
-    <ConfigProvider theme={adminTheme} alert={adminAlert} table={tableConfig}>
+    <ConfigProvider theme={adminTheme} alert={adminAlert} table={tableConfig} renderEmpty={renderEmpty}>
       <Layout className={styles.layout}>
         <Sider className="layout-default__sider" theme="light" width={252}>
           <SiderContent />

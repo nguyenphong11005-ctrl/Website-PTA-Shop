@@ -1,4 +1,3 @@
-import { Empty } from "antd";
 import "./BarChart.scss";
 
 const TICK_COUNT = 5;
@@ -12,13 +11,13 @@ const getAxisMax = (maxValue) => {
 };
 
 // Biểu đồ cột đứng. data: [{ label: "17/12", value: 7700000 }]
-function BarChart({ data = [], formatValue = String, emptyText = "Chưa có biểu đồ" }) {
+function BarChart({ data = [], formatValue = String, emptyText = "—" }) {
   const maxValue = Math.max(0, ...data.map((item) => item.value));
 
   if (maxValue === 0) {
     return (
       <div className="bar-chart bar-chart--empty">
-        <Empty description={emptyText} />
+        {emptyText}
       </div>
     );
   }
