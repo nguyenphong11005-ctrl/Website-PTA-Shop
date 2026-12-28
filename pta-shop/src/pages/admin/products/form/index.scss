@@ -1,0 +1,56 @@
+@use "../../../../shared/styles/variables" as v;
+
+.admin-product-form {
+  &__last {
+    margin-bottom: 0;
+  }
+
+  &__upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 118px;
+    height: 152px;
+    border: 1px dashed v.$color-check-border;
+    border-radius: v.$radius;
+    background: none;
+    color: v.$color-text;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  &__hint {
+    margin: 10px 0 0;
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: v.$space;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 5px;
+    color: v.$color-heading;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__price {
+    width: 120px;
+    height: 36px;
+    border-radius: 6px;
+    text-align: right;
+  }
+
+  &__checks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
