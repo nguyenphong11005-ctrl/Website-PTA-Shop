@@ -1,0 +1,50 @@
+@use "../../../../shared/styles/variables" as v;
+
+.accounts {
+  &__panel {
+    overflow: hidden;
+    border: 1px solid v.$admin-color-border;
+    border-radius: v.$radius-large;
+    background-color: v.$color-white;
+  }
+
+  // Thanh tab của Ant Design: bỏ khoảng cách dưới, thụt vào theo lề khung
+  &__tabs .ant-tabs-nav {
+    margin: 0;
+    padding-inline: v.$space;
+  }
+
+  &__count {
+    display: inline-block;
+    min-width: 20px;
+    margin-left: 6px;
+    padding-inline: 6px;
+    border-radius: 10px;
+    background-color: v.$color-soft;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px v.$space;
+  }
+
+  &__search {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  &__select {
+    width: 140px;
+  }
+
+  &__total {
+    padding: 12px v.$space;
+    border-top: 1px solid v.$admin-color-border;
+    color: v.$admin-color-muted;
+    font-size: 13px;
+  }
+}

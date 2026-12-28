@@ -7,7 +7,7 @@ description: Quy chuẩn viết code Frontend bằng ReactJS (JavaScript), Ant D
 
 ## Phạm vi
 
-- Dùng: ReactJS thuần (tạo bằng Vite), JavaScript, Ant Design, SASS/SCSS.
+- Dùng: ReactJS thuần (create-react-app, `react-scripts` 5), JavaScript, React Router 8, Ant Design 6, SASS/SCSS, axios. Ứng dụng nằm trong thư mục `pta-shop/`.
 - Không dùng: Next.js, TypeScript, Tailwind hoặc thư viện giao diện khác.
 - Yêu cầu nằm ngoài phạm vi thì nói rõ và hỏi trước khi làm, vì cả nhóm dùng chung một chuẩn.
 - Muốn thêm thư viện thì hỏi trước, rồi đọc tài liệu chính thức của đúng phiên bản cài trong `package.json`.
@@ -16,11 +16,12 @@ description: Quy chuẩn viết code Frontend bằng ReactJS (JavaScript), Ant D
 
 | Đối tượng | Quy ước | Ví dụ |
 |---|---|---|
-| Component, file component | PascalCase, `.jsx` | `ProductCard.jsx` |
+| Component | PascalCase | `ProductCard` |
+| File component | `.js`; trang và layout là `index.js` trong thư mục riêng, component dùng chung đặt theo tên component | `pages/admin/ops/login/index.js`, `OrderStatusTag.js` |
 | File hàm, hằng số | camelCase, `.js` | `formatPrice.js` |
 | Biến, hàm, props | camelCase | `cartItems` |
 | Hằng số dùng chung | UPPER_SNAKE_CASE | `ORDER_STATUS` |
-| Custom hook | `use` + chữ hoa | `useCountdown, useState, useEffect` |
+| Custom hook | `use` + chữ hoa | `useCountdown` |
 | Xử lý sự kiện | hàm `handleX`, prop `onX` | `handleSubmit`, `onSubmit` |
 | Giá trị đúng/sai | `is`, `has`, `can` | `isLoading` |
 | Class SCSS | BEM | `.product-card__title` |
@@ -93,17 +94,20 @@ useEffect(() => {
 - `Table` luôn có `rowKey`.
 - Thông báo dùng `message.useMessage()`, `Modal.useModal()`.
 - Thao tác xóa, hủy phải xác nhận (`Popconfirm`, `Modal`); nút gửi có `loading` để không gửi hai lần.
-- Không ghi đè class nội bộ `.ant-`; dùng prop `className`, `classNames`, `styles`.
+- Không ghi đè class nội bộ `.ant-`. Cần chỉnh giao diện thì làm theo mục 8.
 - Không dùng prop đã bị thay thế: `Space direction` (dùng `orientation`), `destroyOnClose` (dùng `destroyOnHidden`), `Tabs.TabPane` (dùng `items`), `Button.Group` (dùng `Space.Compact`).
-- Theme của Ant Design (màu, font, bo góc, chiều cao) nằm trong `src/shared/styles/theme.js`, đã gắn bằng `ConfigProvider` ở hai layout. Không thêm `ConfigProvider` hay đổi màu riêng ở từng trang.
+- Theme của Ant Design (màu, font, bo góc, chiều cao) nằm trong `src/shared/styles/theme.js` (`clientTheme`, `adminTheme`). Gắn bằng `ConfigProvider` ở layout, không đổi màu riêng ở từng trang. Trang đứng riêng (không có layout, ví dụ đăng nhập) thì tự bọc `ConfigProvider`. Layout quản trị hiện mới bọc thanh bên, nên trang quản trị tạm bọc `adminTheme` cho đến khi layout được sửa.
 
 ## 8. SASS/SCSS
 
-- Cài `sass`; Vite đọc `.scss` không cần plugin.
-- Style của component dùng CSS Modules: `ProductCard.module.scss`. Style nền đặt một file `globals.scss`.
+- `sass` đã cài; create-react-app đọc `.scss` không cần cấu hình.
+- Trang mới dùng `index.scss` cạnh `index.js`, đặt class theo BEM (`.accounts__header`). Các file `.module.scss` đang có (layout, `OrderStatusTag`) giữ nguyên. Style toàn web đặt trong `globals.scss`.
 - Biến màu, khoảng cách, điểm ngắt đặt trong `_variables.scss`; nạp bằng `@use`, không dùng `@import`.
 - Lồng tối đa 3 cấp. Không chọn theo id, hạn chế `!important` và `@extend`.
 - Viết cho điện thoại trước, mở rộng bằng `min-width`.
+- Không viết selector `.ant-...` trong SCSS, kể cả lồng trong class của mình (`.accounts__tabs .ant-tabs-nav`) hoặc qua `:global`, vì tên class nội bộ có thể đổi khi nâng phiên bản.
+- Cần chỉnh một phần của component thì tạo `className` riêng theo BEM khi cần thiết, gắn qua `className` hoặc `classNames` (cho phần tử con), rồi viết SCSS theo class đó. Không tạo class không dùng đến.
+- Không có chỗ gắn class cho phần cần sửa thì dùng prop `styles` hoặc theme; vẫn không được thì nói rõ, không ghi đè `.ant-`.
 
 ```scss
 @use "../../styles/variables" as v;
@@ -137,9 +141,19 @@ Chỉ đổi màu và font trong `src/shared/styles/_variables.scss`; `theme.js`
 
 - Nút chính: `<Button type="primary">`; nút xóa, hủy: `<Button type="primary" danger>`; nút nhỏ: `size="small"`.
 - Thông báo: `<Alert type="success|warning|error|info" title="..." />`; nút bị khóa dùng prop `disabled`. Màu đã đặt sẵn, không tự đổi.
-- Cỡ chữ tiêu đề đã đặt sẵn trong hai layout, chỉ cần dùng đúng thẻ `h1`, `h2`, `h3`.
+- Dùng đúng thẻ `h1`, `h2`, `h3`. Cỡ chữ khách hàng đặt sẵn trong layout; cỡ chữ quản trị nằm ở `layouts/admin/index.module.scss` nhưng layout chưa nạp file này, nên kiểm tra lại trên trình duyệt.
 - Trạng thái đơn hàng: `<OrderStatusTag status="SHIPPING" />` trong `src/shared/components/OrderStatusTag`, không tự viết chữ hay màu.
+
+## 10. Khi được yêu cầu "chỉ tạo khung như ảnh"
+
+Chỉ dựng bố cục và component nhìn thấy trong ảnh. Người dùng muốn tự làm dữ liệu và logic sau, nên thêm sẵn sẽ khiến họ phải xoá đi.
+
+- Không tạo dữ liệu giả, file `mockData`, mảng dữ liệu mẫu, số đếm hay tên người chép từ ảnh.
+- Không viết hàm xử lý logic (`handleX`), state, effect, gọi API, lọc, sắp xếp, phân trang.
+- Bảng chỉ khai báo cột, `dataSource={[]}`. Ô chọn để `placeholder`, không tự thêm lựa chọn.
+- Vẫn được khai báo phần mô tả khung, ví dụ `columns`, `items` của tab hoặc menu.
+- Yêu cầu này ưu tiên hơn các quy tắc về xử lý lỗi, `loading`, bốn trạng thái dữ liệu ở trên.
 
 ## Trước khi báo xong
 
-Chạy `npm run lint` và `npm run build`. Báo đúng kết quả; chưa chạy được thì nói chưa chạy.
+Trong `pta-shop/`, chạy `npx eslint <file đã sửa>` và `npm run build` (dự án không có lệnh `lint`). Báo đúng kết quả; chưa chạy được thì nói chưa chạy.
