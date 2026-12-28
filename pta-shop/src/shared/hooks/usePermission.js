@@ -1,9 +1,9 @@
 import { ROLE_PERMISSIONS } from "../const/permissions";
 import { ROLES } from "../const/roles";
 
-// Chưa có đăng nhập nên tạm dùng vai trò Quản lý. Đổi sang ROLES.WAREHOUSE, ROLES.SALES...
-// để xem giao diện của nhân viên. Khi có đăng nhập, lấy vai trò và quyền từ tài khoản.
-const CURRENT_ROLE = ROLES.MANAGER;
+// Chưa có đăng nhập nên tạm dùng vai trò Superadmin. Đổi sang ROLES.MANAGER, ROLES.SALES...
+// để xem giao diện của vai trò khác. Khi có đăng nhập, lấy vai trò và quyền từ tài khoản.
+const CURRENT_ROLE = ROLES.SUPER_ADMIN;
 
 // Ví dụ: const { can } = usePermission(); can("order.delete") && <Button danger>Hủy đơn</Button>
 function usePermission() {

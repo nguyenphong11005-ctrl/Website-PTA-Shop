@@ -100,6 +100,7 @@ export const SYSTEM_FEATURES = [
     actions: ["view", "create", "update", "delete", "grant"],
   },
   { key: "audit_log", label: "Nhật ký hoạt động", actions: ["view", "export"] },
+  { key: "security", label: "Bảo mật", actions: ["view", "update"] },
 ];
 
 const STORE_FEATURES = PERMISSION_GROUPS.flatMap((group) => group.features);

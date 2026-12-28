@@ -1,13 +1,37 @@
 @use "../variables" as v;
 
+$breakpoint-desktop: 1100px;
+
 .layout-default {
-  &__content {
-    padding: 20px;
+  &__sider {
+    position: sticky;
+    top: 0;
+    display: none;
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-bottom: 16px;
+    background-color: v.$admin-color-sidebar-system;
+
+    @media (min-width: $breakpoint-desktop) {
+      display: block;
+    }
   }
 
-  &__sider {
-    min-height: 100vh;
-    background-color: v.$admin-color-sidebar-system;
+  &__drawer {
+    --drawer-background: #{v.$admin-color-sidebar-system};
+
+    [role="dialog"] {
+      background-color: var(--drawer-background);
+    }
+  }
+
+  &__content {
+    padding: 24px 14px 48px;
+
+    @media (min-width: $breakpoint-desktop) {
+      padding-inline: 28px;
+    }
   }
 }
 
@@ -15,14 +39,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  overflow: hidden;
-  padding: 20px 20px 16px;
+  padding: 18px 20px 12px;
   white-space: nowrap;
-
-  &--collapsed {
-    justify-content: center;
-    padding-inline: 8px;
-  }
 
   &__logo {
     padding: 8px 11px;
@@ -47,22 +65,151 @@
 
 .header {
   display: flex;
-  border-bottom: 1px solid #ddd;
-  
-  &__nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex: 1;
-    padding: 20px 20px;
+  align-items: center;
+  gap: v.$space;
+  height: 64px;
+  padding: 0 14px;
+  border-bottom: 1px solid v.$admin-color-border;
+  background-color: v.$color-white;
 
-    &-left {
-      display: flex;
-      font-size: 20px;
-    }
+  @media (min-width: $breakpoint-desktop) {
+    padding: 0 28px;
+  }
 
-    &--collapse {
-      margin-right: 10px;
+  &__toggle {
+    @media (min-width: $breakpoint-desktop) {
+      display: none;
     }
   }
+
+  &__search {
+    flex: 0 1 380px;
+    height: 40px;
+    color: v.$admin-color-muted;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: v.$space;
+    margin-left: auto;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    color: v.$color-heading;
+    font-size: 18px;
+  }
+
+  &__account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: v.$color-text;
+  }
+
+  &__avatar {
+    background-color: v.$color-primary;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__account-text {
+    display: none;
+    flex-direction: column;
+    line-height: 1.35;
+
+    @media (min-width: v.$breakpoint-tablet) {
+      display: flex;
+    }
+  }
+}
+
+// Lớp dùng chung cho các trang quản trị
+.admin-strong {
+  color: v.$color-heading;
+  font-weight: 500;
+}
+
+.admin-muted {
+  color: v.$admin-color-muted;
+}
+
+.admin-xs {
+  font-size: 12px;
+}
+
+.admin-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: v.$color-text;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.admin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-grid-4,
+.admin-grid-3,
+.admin-grid-2,
+.admin-grid-2-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+// Chỉ còn một khối trong hàng thì khối đó giãn hết
+.admin-grid-2-1 > :only-child {
+  grid-column: 1 / -1;
+}
+
+.admin-grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: $breakpoint-desktop) {
+  .admin-grid-4 {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  .admin-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-grid-2-1 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.admin-th {
+  padding-block: 11px !important;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.admin-th:first-child,
+.admin-td:first-child {
+  padding-left: 20px !important;
+}
+
+.admin-th:last-child,
+.admin-td:last-child {
+  padding-right: 20px !important;
 }

@@ -5,9 +5,20 @@
   --tag-font-size: 12px;
   --tag-padding: 4px 10px;
 
+  min-height: 100vh;
   color: v.$color-text;
+  font-family: v.$font-body;
   font-size: 14px;
   line-height: 1.55;
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    color: v.$color-heading;
+    font-weight: 500;
+    line-height: 1.35;
+  }
 
   h1 {
     font-size: 24px;
@@ -19,5 +30,4 @@
 
   h3 {
     font-size: 15px;
-  }
-}
+  }}

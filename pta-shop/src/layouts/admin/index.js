@@ -1,55 +1,86 @@
-import { ConfigProvider, Layout } from "antd";
-import MenuSider from "../../shared/const/adminMenu";
-import { adminTheme } from "../../shared/styles/theme";
-import { MenuFoldOutlined } from "@ant-design/icons";
-import Notify from "./notify";
+import { Button, ConfigProvider, Drawer, Layout } from "antd";
+import { ExportOutlined, MenuOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import "../../shared/styles/admin/admin.scss";
+import { Outlet, useLocation } from "react-router";
+import MenuSider from "../../shared/const/adminMenu";
+import { adminAlert, adminTheme } from "../../shared/styles/theme";
+import HeaderAccount from "./account";
+import Notify from "./notify";
 import SearchAdmin from "./search";
-import { Outlet } from "react-router";
+import styles from "./index.module.scss";
+import "../../shared/styles/admin/admin.scss";
+
 const { Sider, Content } = Layout;
 
+// Kiểu chung cho mọi bảng trong khu quản trị
+const tableConfig = {
+  classNames: { header: { cell: "admin-th" }, body: { cell: "admin-td" } },
+};
+
+function SiderContent() {
+  return (
+    <>
+      <div className="sider-brand">
+        <span className="sider-brand__logo">PTA Shop</span>
+        <span className="sider-brand__role">Quản trị</span>
+      </div>
+      <MenuSider />
+    </>
+  );
+}
+
 function AdminLayout() {
-  
-  const [collapsed, setCollapsed] = useState(false);
+  const { pathname } = useLocation();
+  // Lưu đường dẫn lúc mở, chuyển trang thì ngăn kéo tự đóng
+  const [menuPath, setMenuPath] = useState("");
 
-  const handleSearch = (value) => {
-    console.log("Từ khóa tìm kiếm:", value);
-    // Sau này bạn có thể lưu vào state, dispatch Redux hoặc gọi API tại đây
-  };
-
-return (
-    <Layout >
-      <ConfigProvider theme={adminTheme}>
-        <Sider className="layout-default__sider" theme="light" width={252} collapsed={collapsed}>
-          <div className={collapsed ? "sider-brand sider-brand--collapsed" : "sider-brand"}>
-            <span className="sider-brand__logo">{collapsed ? "PTA" : "PTA Shop"}</span>
-            {!collapsed && <span className="sider-brand__role">Quản trị</span>}
-          </div>
-          <MenuSider />
+  return (
+    <ConfigProvider theme={adminTheme} alert={adminAlert} table={tableConfig}>
+      <Layout className={styles.layout}>
+        <Sider className="layout-default__sider" theme="light" width={252}>
+          <SiderContent />
         </Sider>
-      </ConfigProvider>
-      <Layout>
-        <header className="header">
-          <div className="header__nav">
-            <div className="header__nav-left">
-              <div className="header__nav--collapse" onClick={() => setCollapsed(!collapsed)}>
-                <MenuFoldOutlined />
-              </div>
-              <div className="header__nav--search">
-                <SearchAdmin onSearch={handleSearch}/>
-              </div>
-            </div>
-            <div className="header__nav-right">
+        <Drawer
+          open={menuPath === pathname}
+          onClose={() => setMenuPath("")}
+          placement="left"
+          size={252}
+          closable={false}
+          rootClassName="layout-default__drawer"
+          styles={{ body: { padding: 0 } }}
+        >
+          <SiderContent />
+        </Drawer>
+        <Layout>
+          <header className="header">
+            <Button
+              className="header__toggle"
+              type="text"
+              icon={<MenuOutlined />}
+              aria-label="Mở menu"
+              onClick={() => setMenuPath(pathname)}
+            />
+            <SearchAdmin />
+            <div className="header__right">
+              <Button
+                className="header__icon"
+                type="text"
+                icon={<ExportOutlined />}
+                href="/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Xem website"
+              />
               <Notify />
+              <HeaderAccount />
             </div>
-          </div>
-        </header>
-        <Content className="layout-default__content">
-          <Outlet />
-        </Content>
+          </header>
+          <Content className="layout-default__content">
+            <Outlet />
+          </Content>
+        </Layout>
       </Layout>
-    </Layout>
+    </ConfigProvider>
   );
 }
 export default AdminLayout;

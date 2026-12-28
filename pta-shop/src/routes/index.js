@@ -1,3 +1,4 @@
+import { Navigate } from "react-router";
 import ClientLayout from "../layouts/clients";
 import AdminLayout from "../layouts/admin";
 import NotFound from "../pages/NotFound";
@@ -12,6 +13,46 @@ import Delivery from "../pages/admin/delivery";
 import Security from "../pages/admin/security";
 import Dashboard from "../pages/admin/dashboard";
 import Revenue from "../pages/admin/revenue";
+import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
+import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
+
+// Trang nào làm xong thì thay ComingSoon bằng component của trang đó
+const comingSoon = (title) => <ComingSoon title={title} />;
+
+const adminPages = [
+  { path: "revenue", permission: "report.view", element: <Revenue /> },
+  { path: "orders", permission: "order.view", element: comingSoon("Đơn hàng") },
+  { path: "orders/:id", permission: "order.view", element: comingSoon("Chi tiết đơn hàng") },
+  { path: "shipments", permission: "shipment.view", element: comingSoon("Vận đơn") },
+  { path: "returns", permission: "return.view", element: comingSoon("Hoàn hàng") },
+  { path: "returns/:id", permission: "return.view", element: comingSoon("Duyệt hoàn hàng") },
+  { path: "transactions", permission: "transaction.view", element: comingSoon("Giao dịch ngân hàng") },
+  { path: "products", permission: "product.view", element: comingSoon("Sản phẩm") },
+  { path: "products/new", permission: "product.create", element: comingSoon("Thêm sản phẩm") },
+  { path: "products/:id", permission: "product.view", element: comingSoon("Sửa sản phẩm") },
+  { path: "categories", permission: "category.view", element: comingSoon("Danh mục") },
+  { path: "inventory", permission: "stock.view", element: comingSoon("Tồn kho") },
+  { path: "inventory/receipts/:id", permission: "stock.view", element: comingSoon("Phiếu nhập kho") },
+  { path: "promotions", permission: "promotion.view", element: comingSoon("Khuyến mãi") },
+  { path: "customers", permission: "customer.view", element: comingSoon("Khách hàng") },
+  { path: "customers/:id", permission: "customer.view", element: comingSoon("Chi tiết khách hàng") },
+  { path: "chat", permission: "chat.view", element: comingSoon("Chat hỗ trợ") },
+  { path: "reviews", permission: "review.view", element: comingSoon("Đánh giá") },
+  { path: "contents", permission: "content.view", element: comingSoon("Trang nội dung") },
+  { path: "contents/new", permission: "content.create", element: comingSoon("Soạn nội dung") },
+  { path: "contents/:id", permission: "content.view", element: comingSoon("Soạn nội dung") },
+  { path: "website", permission: "banner.view", element: comingSoon("Banner & chân trang") },
+  { path: "account", permission: "staff.view", element: <Accounts /> },
+  { path: "account/:id/permissions", permission: "staff.grant", element: <AccountPermissions /> },
+  { path: "role", permission: "staff.view", element: <Role /> },
+  { path: "role/:id/permissions", permission: "staff.grant", element: comingSoon("Phân quyền vai trò") },
+  { path: "audit-log", permission: "audit_log.view", element: comingSoon("Nhật ký hoạt động") },
+  { path: "info", permission: "store_config.view", element: <InfoWeb /> },
+  { path: "payment", permission: "bank_account.view", element: <InfoPayment /> },
+  { path: "delivery", permission: "store_config.view", element: <Delivery /> },
+  { path: "security", permission: "security.view", element: <Security /> },
+  { path: "profile", element: comingSoon("Hồ sơ cá nhân") },
+];
 
 export const routes = [
   // Trang đăng nhập đứng riêng, không dùng khung quản trị
@@ -37,45 +78,13 @@ export const routes = [
     element: <AdminLayout />,
     children: [
       { index: true, element: <Dashboard /> },
+      { path: "dashboard", element: <Navigate to="/admin" replace /> },
+      ...adminPages.map(({ path, permission, element }) => ({
+        path,
+        element: <RequirePermission permission={permission}>{element}</RequirePermission>,
+      })),
       { path: "*", element: <NotFound /> },
-      {
-        path:"/admin/dashboard",
-        element: <Dashboard />
-      },
-      {
-        path:"/admin/revenue",
-        element: <Revenue />
-      },
-      {
-        path:"/admin/account",
-        element: <Accounts />
-      },
-      {
-        path:"/admin/account/:id/permissions",
-        element: <AccountPermissions />
-      },
-      {
-        path:"/admin/role",
-        element: <Role />
-      },
-      {
-        path:"/admin/info",
-        element: <InfoWeb />
-      },
-      {
-        path:"/admin/payment",
-        element: <InfoPayment />
-      },
-      {
-        path:"/admin/delivery",
-        element: <Delivery />
-      },
-      {
-        path:"/admin/security",
-        element: <Security />
-      }
     ],
   },
   // Hết khu quản trị
-  
 ];
