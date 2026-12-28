@@ -1,6 +1,7 @@
-import { CopyOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
+import { CopyOutlined, DeleteOutlined, EditOutlined, PercentageOutlined, PlusOutlined } from "@ant-design/icons";
 import { Button } from "antd";
 import { useState } from "react";
+import EmptyState from "../../../shared/components/EmptyState/EmptyState";
 import FilterSelect from "../../../shared/components/FilterSelect/FilterSelect";
 import ListCard from "../../../shared/components/ListCard/ListCard";
 import PageHeader from "../../../shared/components/PageHeader/PageHeader";
@@ -26,6 +27,14 @@ function Promotions() {
     can("promotion.delete") && { key: "delete", label: "Xóa", icon: <DeleteOutlined />, danger: true },
   ].filter(Boolean);
 
+  // Chưa có dữ liệu để biết danh sách có trống không, khi gán dữ liệu thì tính từ tổng số mã
+  const isEmpty = false;
+  const createButton = can("promotion.create") && (
+    <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsOpen(true)}>
+      Tạo mã
+    </Button>
+  );
+
   const columns = [
     { title: "Mã", dataIndex: "code", key: "code" },
     { title: "Ưu đãi", dataIndex: "offer", key: "offer" },
@@ -41,24 +50,27 @@ function Promotions() {
       <PageHeader
         title="Khuyến mãi"
         description="Mã giảm giá áp dụng ở giỏ hàng và thanh toán."
-        actions={
-          can("promotion.create") && (
-            <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsOpen(true)}>
-              Tạo mã
-            </Button>
-          )
-        }
+        actions={!isEmpty && createButton}
       />
 
-      <ListCard
-        tabs={tabs}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        searchPlaceholder="Tìm mã hoặc tên chương trình"
-        filters={<FilterSelect width={137} label="Mọi loại giảm" />}
-        columns={columns}
-        unit="mã"
-      />
+      {isEmpty ? (
+        <EmptyState
+          icon={<PercentageOutlined />}
+          title="Chưa có mã giảm giá"
+          description="Tạo mã đầu tiên để khách dùng ở bước giỏ hàng hoặc thanh toán."
+          action={createButton}
+        />
+      ) : (
+        <ListCard
+          tabs={tabs}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          searchPlaceholder="Tìm mã hoặc tên chương trình"
+          filters={<FilterSelect width={137} label="Mọi loại giảm" />}
+          columns={columns}
+          unit="mã"
+        />
+      )}
 
       <PromotionDrawer open={isOpen} onClose={() => setIsOpen(false)} />
     </div>
