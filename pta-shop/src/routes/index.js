@@ -29,6 +29,9 @@ import Customers from "../pages/admin/customers";
 import CustomerDetail from "../pages/admin/customers/detail";
 import Chat from "../pages/admin/chat";
 import Reviews from "../pages/admin/reviews";
+import Contents from "../pages/admin/contents";
+import ContentForm from "../pages/admin/contents/form";
+import Website from "../pages/admin/website";
 import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
 
@@ -54,10 +57,10 @@ const adminPages = [
   { path: "customers/:id", permission: "customer.view", element: <CustomerDetail /> },
   { path: "chat", permission: "chat.view", element: <Chat /> },
   { path: "reviews", permission: "review.view", element: <Reviews /> },
-  { path: "contents", permission: "content.view", element: comingSoon("Trang nội dung") },
-  { path: "contents/new", permission: "content.create", element: comingSoon("Soạn nội dung") },
-  { path: "contents/:id", permission: "content.view", element: comingSoon("Soạn nội dung") },
-  { path: "website", permission: "banner.view", element: comingSoon("Banner & chân trang") },
+  { path: "contents", permission: "content.view", element: <Contents /> },
+  { path: "contents/new", permission: "content.create", element: <ContentForm /> },
+  { path: "contents/:id", permission: "content.view", element: <ContentForm /> },
+  { path: "website", permission: "banner.view", element: <Website /> },
   { path: "account", permission: "staff.view", element: <Accounts /> },
   { path: "account/:id/permissions", permission: "staff.grant", element: <AccountPermissions /> },
   { path: "role", permission: "staff.view", element: <Role /> },
