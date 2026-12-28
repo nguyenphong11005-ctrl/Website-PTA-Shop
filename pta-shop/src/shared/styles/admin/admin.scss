@@ -297,3 +297,17 @@ $breakpoint-desktop: 1100px;
     padding-top: 12px;
   }
 }
+
+// Tiêu đề khối trong ngăn kéo, popup (nằm ngoài khung .layout)
+.admin-subheading {
+  margin: 20px 0 12px;
+  color: v.$color-heading;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+// Người trong thẻ bên phải: ảnh đại diện nền nhạt, tên và ghi chú
+.admin-person-avatar {
+  background-color: v.$color-soft;
+  color: v.$color-heading;
+}

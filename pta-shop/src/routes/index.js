@@ -20,6 +20,10 @@ import Inventory from "../pages/admin/inventory";
 import InventoryReceipt from "../pages/admin/inventory/receipt";
 import Orders from "../pages/admin/orders";
 import OrderDetail from "../pages/admin/orders/detail";
+import Shipments from "../pages/admin/shipments";
+import Returns from "../pages/admin/returns";
+import ReturnDetail from "../pages/admin/returns/detail";
+import Transactions from "../pages/admin/transactions";
 import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
 
@@ -30,10 +34,10 @@ const adminPages = [
   { path: "revenue", permission: "report.view", element: <Revenue /> },
   { path: "orders", permission: "order.view", element: <Orders /> },
   { path: "orders/:id", permission: "order.view", element: <OrderDetail /> },
-  { path: "shipments", permission: "shipment.view", element: comingSoon("Vận đơn") },
-  { path: "returns", permission: "return.view", element: comingSoon("Hoàn hàng") },
-  { path: "returns/:id", permission: "return.view", element: comingSoon("Duyệt hoàn hàng") },
-  { path: "transactions", permission: "transaction.view", element: comingSoon("Giao dịch ngân hàng") },
+  { path: "shipments", permission: "shipment.view", element: <Shipments /> },
+  { path: "returns", permission: "return.view", element: <Returns /> },
+  { path: "returns/:id", permission: "return.view", element: <ReturnDetail /> },
+  { path: "transactions", permission: "transaction.view", element: <Transactions /> },
   { path: "products", permission: "product.view", element: <Products /> },
   { path: "products/new", permission: "product.create", element: <ProductForm /> },
   { path: "products/:id", permission: "product.view", element: <ProductForm /> },
