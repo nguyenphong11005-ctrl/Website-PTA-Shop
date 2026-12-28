@@ -18,6 +18,8 @@ import ProductForm from "../pages/admin/products/form";
 import Categories from "../pages/admin/categories";
 import Inventory from "../pages/admin/inventory";
 import InventoryReceipt from "../pages/admin/inventory/receipt";
+import Orders from "../pages/admin/orders";
+import OrderDetail from "../pages/admin/orders/detail";
 import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
 
@@ -26,8 +28,8 @@ const comingSoon = (title) => <ComingSoon title={title} />;
 
 const adminPages = [
   { path: "revenue", permission: "report.view", element: <Revenue /> },
-  { path: "orders", permission: "order.view", element: comingSoon("Đơn hàng") },
-  { path: "orders/:id", permission: "order.view", element: comingSoon("Chi tiết đơn hàng") },
+  { path: "orders", permission: "order.view", element: <Orders /> },
+  { path: "orders/:id", permission: "order.view", element: <OrderDetail /> },
   { path: "shipments", permission: "shipment.view", element: comingSoon("Vận đơn") },
   { path: "returns", permission: "return.view", element: comingSoon("Hoàn hàng") },
   { path: "returns/:id", permission: "return.view", element: comingSoon("Duyệt hoàn hàng") },
