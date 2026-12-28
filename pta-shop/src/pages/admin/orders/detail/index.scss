@@ -1,0 +1,37 @@
+@use "../../../../shared/styles/variables" as v;
+
+.admin-order-detail {
+  &__grid {
+    align-items: start;
+  }
+
+  &__summary {
+    max-width: 380px;
+    margin-left: auto;
+    padding: 20px;
+  }
+
+  &__shipment {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$space;
+  }
+
+  &__history {
+    margin-bottom: -20px;
+  }
+
+  &__customer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  &__avatar {
+    background-color: v.$color-soft;
+    color: v.$color-heading;
+  }
+}
