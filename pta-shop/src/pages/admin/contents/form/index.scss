@@ -1,0 +1,26 @@
+@use "../../../../shared/styles/variables" as v;
+
+.admin-content-form {
+  &__grid {
+    align-items: start;
+  }
+
+  &__last {
+    margin-bottom: 0;
+  }
+
+  &__date {
+    width: 100%;
+  }
+
+  &__cover {
+    display: grid;
+    place-items: center;
+    height: 121px;
+    margin-bottom: 12px;
+    border-radius: v.$radius;
+    background-color: v.$color-soft;
+    color: v.$admin-color-muted;
+    font-size: 24px;
+  }
+}
