@@ -1,0 +1,19 @@
+@use "../../styles/variables" as v;
+
+.permission-table {
+  overflow: hidden;
+  border: 1px solid v.$admin-color-border;
+  border-radius: v.$radius-large;
+  background-color: v.$color-white;
+
+  &__group {
+    background-color: v.$admin-color-table-header;
+    color: v.$color-heading;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  &__none {
+    color: v.$color-check-border;
+  }
+}
