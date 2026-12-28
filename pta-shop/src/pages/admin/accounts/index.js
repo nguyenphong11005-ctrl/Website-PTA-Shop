@@ -1,52 +1,40 @@
-import { PlusOutlined, SearchOutlined } from "@ant-design/icons";
-import { Button, ConfigProvider, Input, Select, Table, Tabs } from "antd";
-import { adminTheme } from "../../../shared/styles/theme";
-import PageHeader from "../../../shared/components/PageHeader/PageHeader";
-import "./index.scss";
+import { EditOutlined, EyeOutlined, KeyOutlined, LockOutlined, PlusOutlined } from "@ant-design/icons";
+import { Button, Form, Input } from "antd";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { getAccountList, getRoleList } from "../../../shared/api/admin/accountApi";
+import ConfirmModal from "../../../shared/components/ConfirmModal/ConfirmModal";
+import FilterSelect from "../../../shared/components/FilterSelect/FilterSelect";
+import ListCard from "../../../shared/components/ListCard/ListCard";
+import PageHeader from "../../../shared/components/PageHeader/PageHeader";
+import PersonCell from "../../../shared/components/PersonCell/PersonCell";
+import RowActions from "../../../shared/components/RowActions/RowActions";
+import usePermission from "../../../shared/hooks/usePermission";
+import AccountFormModal from "./AccountFormModal";
 
-// Số lượng đang để 0, sau này lấy từ dữ liệu
-const renderTabLabel = (text) => (
-  <>
-    {text}
-    <span className="accounts__count">0</span>
-  </>
-);
-
-  const items = [
-    {
-      accounts: [],
-      roles: []
-    }
-  ]
-
-const tabs = [
-  { key: "all", label: renderTabLabel("Tất cả") },
-  { key: "manager", label: renderTabLabel("Quản lý cửa hàng") },
-  { key: "staff", label: renderTabLabel("Nhân viên") },
-  { key: "locked", label: renderTabLabel("Đã khóa") },
+const items = [
+  {
+    accounts: [],
+    roles: [],
+  },
 ];
 
-const columns = [
-  { title: "Tài khoản", dataIndex: "account", key: "account", render: (_, accounts) => (
-    <> 
-      <strong>{accounts.fullname}</strong>
-      <div>{accounts.fullname}</div>
-    </>
-  ) 
-  },
-  { title: "Vai trò", dataIndex: "role", key: "role" },
-  { title: "Quyền", dataIndex: "permission", key: "permission" },
-  { title: "Trạng thái", dataIndex: "status", key: "status" },
-  { title: "Đăng nhập gần nhất", dataIndex: "lastLogin", key: "lastLogin" },
-  { title: "Thao tác", key: "actions", align: "right" },
+const tabs = [
+  { key: "all", label: "Tất cả", count: "—" },
+  { key: "manager", label: "Quản lý cửa hàng", count: "—" },
+  { key: "staff", label: "Nhân viên", count: "—" },
+  { key: "locked", label: "Đã khóa", count: "—" },
 ];
 
 function Accounts() {
-  const [data, setData] = useState(items);
+  const { can } = usePermission();
+  const navigate = useNavigate();
+  const [, setData] = useState(items);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [activeTab, setActiveTab] = useState("all");
+  const [isAdding, setIsAdding] = useState(false);
+  const [lockingId, setLockingId] = useState(null);
 
   useEffect(() => {
     let ignore = false;
@@ -59,54 +47,92 @@ function Accounts() {
     };
   }, [])
 
-  console.log(data)
+  // Tài khoản hệ thống chỉ được xem
+  const getActions = (account) =>
+    account.isSystem
+      ? [{ key: "view", label: "Xem", icon: <EyeOutlined /> }]
+      : [
+          can("staff.update") && { key: "edit", label: "Sửa", icon: <EditOutlined /> },
+          can("staff.grant") && {
+            key: "grant",
+            label: "Phân quyền",
+            icon: <KeyOutlined />,
+            onClick: () => navigate(`/admin/account/${account.id}/permissions`),
+          },
+          can("staff.update") && {
+            key: "lock",
+            label: "Khóa",
+            icon: <LockOutlined />,
+            onClick: () => setLockingId(account.id),
+          },
+        ].filter(Boolean);
+
+  const columns = [
+    {
+      title: "Tài khoản",
+      dataIndex: "account",
+      key: "account",
+      render: (_, account) => <PersonCell name={account.fullname} note={account.email} />,
+    },
+    { title: "Vai trò", dataIndex: "role", key: "role" },
+    { title: "Quyền", dataIndex: "permission", key: "permission" },
+    { title: "Trạng thái", dataIndex: "status", key: "status" },
+    { title: "Đăng nhập gần nhất", dataIndex: "lastLogin", key: "lastLogin" },
+    {
+      title: "Thao tác",
+      key: "actions",
+      align: "right",
+      render: (_, account) => <RowActions actions={getActions(account)} />,
+    },
+  ];
 
   return (
-    <ConfigProvider theme={adminTheme}>
-      <div className="accounts">
-        <PageHeader
-          title="Tài khoản quản trị"
-          actions={
-            <Button type="primary" icon={<PlusOutlined />}>
+    <div className="admin-accounts">
+      <PageHeader
+        title="Tài khoản quản trị"
+        description="Tạo, phân vai trò và khóa tài khoản của quản lý, nhân viên."
+        actions={
+          can("staff.create") && (
+            <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsAdding(true)}>
               Thêm tài khoản
             </Button>
-          }
-        />
+          )
+        }
+      />
 
-        <div className="accounts__panel">
-          <Tabs className="accounts__tabs" items={tabs} />
+      <ListCard
+        tabs={tabs}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        searchPlaceholder="Tìm tên, email"
+        filters={
+          <>
+            <FilterSelect width={181} label="Mọi vai trò" />
+            <FilterSelect width={142} label="Mọi trạng thái" />
+          </>
+        }
+        columns={columns}
+        loading={isLoading}
+        unit="tài khoản"
+      />
 
-          <div className="accounts__filters">
-            <Input
-              className="accounts__search"
-              prefix={<SearchOutlined />}
-              placeholder="Tìm tên, email"
-            />
-            <Select
-              className="accounts__select"
-              defaultValue="all"
-              options={[{ value: "all", label: "Mọi vai trò" }]}
-            />
-            <Select
-              className="accounts__select"
-              defaultValue="all"
-              options={[{ value: "all", label: "Mọi trạng thái" }]}
-            />
-          </div>
+      <AccountFormModal open={isAdding} onClose={() => setIsAdding(false)} />
 
-          <Table
-            columns={columns}
-            dataSource={[]}
-            rowKey="id"
-            locale={{ emptyText: "Chưa có tài khoản" }}
-            pagination={false}
-            scroll={{ x: 900 }}
-          />
-
-          <div className="accounts__total">Hiển thị 0 tài khoản</div>
-        </div>
-      </div>
-    </ConfigProvider>
+      <ConfirmModal
+        open={lockingId !== null}
+        title="Khóa tài khoản —?"
+        description="Người này bị đăng xuất ngay và không thể đăng nhập cho đến khi được mở khóa. Dữ liệu và lịch sử thao tác được giữ lại."
+        confirmText="Khóa tài khoản"
+        confirmIcon={<LockOutlined />}
+        onCancel={() => setLockingId(null)}
+      >
+        <Form layout="vertical" component="div">
+          <Form.Item label="Lý do khóa" required>
+            <Input.TextArea placeholder="Nhập lý do" style={{ height: 96 }} />
+          </Form.Item>
+        </Form>
+      </ConfirmModal>
+    </div>
   );
 }
 

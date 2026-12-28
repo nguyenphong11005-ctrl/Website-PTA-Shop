@@ -10,6 +10,7 @@ function ConfirmModal({
   description,
   children,
   confirmText = "Xác nhận",
+  confirmIcon,
   cancelText = "Hủy",
   danger = true,
   loading = false,
@@ -31,7 +32,7 @@ function ConfirmModal({
             {cancelText}
           </Button>
           {extraActions}
-          <Button type="primary" danger={danger} loading={loading} onClick={onConfirm}>
+          <Button type="primary" danger={danger} icon={confirmIcon} loading={loading} onClick={onConfirm}>
             {confirmText}
           </Button>
         </>
