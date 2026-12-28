@@ -3,6 +3,7 @@ import { ExportOutlined, MenuOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import MenuSider from "../../shared/const/adminMenu";
+import formConfig from "../../shared/const/formConfig";
 import { adminAlert, adminTheme } from "../../shared/styles/theme";
 import HeaderAccount from "./account";
 import Notify from "./notify";
@@ -19,17 +20,6 @@ const tableConfig = {
 
 // Bảng và ô chọn chưa có dữ liệu thì hiện "—"
 const renderEmpty = () => <span className="admin-muted">—</span>;
-
-// Form: nhãn 13px, dấu * nằm sau nhãn
-const formConfig = {
-  classNames: { label: "admin-label" },
-  requiredMark: (label, { required }) => (
-    <>
-      {label}
-      {required && <span className="admin-required">*</span>}
-    </>
-  ),
-};
 
 const modalConfig = {
   classNames: {
