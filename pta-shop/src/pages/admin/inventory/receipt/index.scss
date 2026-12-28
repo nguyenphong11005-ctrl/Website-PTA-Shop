@@ -1,0 +1,23 @@
+.admin-receipt {
+  &__grid {
+    align-items: start;
+  }
+
+  &__quantity {
+    width: 84px;
+    height: 38px;
+    border-radius: 6px;
+    text-align: right;
+  }
+
+  &__date {
+    width: 100%;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+}
