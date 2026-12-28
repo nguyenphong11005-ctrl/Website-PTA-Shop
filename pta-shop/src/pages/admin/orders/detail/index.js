@@ -1,8 +1,10 @@
 import { CheckOutlined, PrinterOutlined, TruckOutlined } from "@ant-design/icons";
 import { Avatar, Button, Card, Form, Input, Table, Timeline } from "antd";
+import { useState } from "react";
 import { Link } from "react-router";
 import PageHeader from "../../../../shared/components/PageHeader/PageHeader";
 import usePermission from "../../../../shared/hooks/usePermission";
+import ShipmentDrawer from "../../shipments/ShipmentDrawer";
 import "./index.scss";
 
 const itemColumns = [
@@ -27,6 +29,7 @@ const historyItems = steps.map((step) => ({
 
 function OrderDetail() {
   const { can } = usePermission();
+  const [isTracking, setIsTracking] = useState(false);
 
   return (
     <div className="admin-order-detail">
@@ -86,7 +89,7 @@ function OrderDetail() {
                   <div className="admin-strong">—</div>
                 </div>
               ))}
-              <Button size="small" icon={<TruckOutlined />}>
+              <Button size="small" icon={<TruckOutlined />} onClick={() => setIsTracking(true)}>
                 Theo dõi
               </Button>
             </div>
@@ -152,6 +155,8 @@ function OrderDetail() {
           </Card>
         </div>
       </div>
+
+      <ShipmentDrawer open={isTracking} onClose={() => setIsTracking(false)} />
     </div>
   );
 }
