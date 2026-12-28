@@ -4,12 +4,25 @@ import {
   TeamOutlined,
   WalletOutlined,
 } from "@ant-design/icons";
-import { Button, Card, Col, ConfigProvider, Empty, Row, Table } from "antd";
+import {
+  Button,
+  Card,
+  Col,
+  ConfigProvider,
+  Empty,
+  Row,
+  Table,
+} from "antd";
 import { Link } from "react-router";
 import PageHeader from "../../../../shared/components/PageHeader/PageHeader";
 import StatCard from "../../../../shared/components/StatCard/StatCard";
 import { adminTheme } from "../../../../shared/styles/theme";
 import "./index.scss";
+import { useEffect, useState } from "react";
+import {
+  getAccountList,
+  getRoleList,
+} from "../../../../shared/api/super-admin/accountApi";
 
 const activityColumns = [
   { title: "Thời gian", dataIndex: "time", key: "time", align: "center" },
@@ -20,6 +33,36 @@ const activityColumns = [
 ];
 
 function Dashboard() {
+  const [data, setData] = useState({ accounts: [], roles: [] });
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let ignore = false;
+    Promise.all([getAccountList(), getRoleList()])
+      .then(([accounts, roles]) => !ignore && setData({ accounts, roles }))
+      .catch(() => !ignore && setError("Không tải được dữ liệu"))
+      .finally(() => !ignore && setIsLoading(false));
+    return () => {
+      ignore = true;
+      
+    };
+  }, []);
+
+  console.log(data);
+
+  const isReady = !isLoading && !error;
+
+  //tính tổng tài khoản
+  const countStatus = (status) => {
+    return data.accounts.filter((data) => data.status === status).length;
+  };
+
+  //tính tổng role 
+  const countRole = (key) => {
+    return data.accounts.filter((data) => data.role === key).length;
+  };
+
   return (
     <ConfigProvider theme={adminTheme}>
       <div className="dashboard">
@@ -33,10 +76,23 @@ function Dashboard() {
             <StatCard title="Tổng đơn hàng" icon={<InboxOutlined />} />
           </Col>
           <Col xs={24} sm={12} xl={6}>
-            <StatCard title="Tài khoản quản trị" icon={<TeamOutlined />} />
+            <StatCard
+              title="Tài khoản quản trị"
+              icon={<TeamOutlined />}
+              note={
+                isReady
+                  ? `${countStatus("active")} đang hoạt động, ${countStatus("locked")} khóa, ${countStatus("pending")} chờ kích hoạt`
+                  : undefined
+              }
+              value={isReady ? data.accounts.length : undefined}
+            />
           </Col>
           <Col xs={24} sm={12} xl={6}>
-            <StatCard title="Vai trò" icon={<KeyOutlined />} />
+            <StatCard
+              title="Vai trò"
+              icon={<KeyOutlined />}
+              value={isReady ? data.roles.length : undefined}
+            />
           </Col>
         </Row>
 
@@ -66,7 +122,18 @@ function Dashboard() {
               }
               extra={<Link to="/admin/account">Quản lý</Link>}
             >
-              <Empty description="Chưa có dữ liệu" />
+              {data.roles.length === 0 ? (
+                <>
+                  <Empty description="Chưa có dữ liệu" />
+                </>
+              ) : (
+                data.roles.map((item) => (
+                  <div className="dashboard__role" key={item.id}>
+                    <span>{item.name}</span>
+                    <strong>{countRole(item.key)}</strong>
+                  </div>
+                ))
+              )}
             </Card>
           </Col>
         </Row>

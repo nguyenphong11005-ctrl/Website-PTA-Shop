@@ -1,0 +1,443 @@
+{
+  "accounts": [
+    {
+      "id": "1",
+      "fullName": "Trần Quốc Bảo",
+      "email": "bao.tran@example.com",
+      "role": "super_admin",
+      "status": "active",
+      "lastLoginAt": "2026-12-24T02:41:00+07:00",
+      "hasCustomPermissions": false
+    },
+    {
+      "id": "2",
+      "fullName": "Phạm Hoài Linh",
+      "email": "linh.pham@example.com",
+      "role": "manager",
+      "status": "active",
+      "lastLoginAt": "2026-12-23T21:15:00+07:00",
+      "hasCustomPermissions": false
+    },
+    {
+      "id": "3",
+      "fullName": "Đinh Công Sơn",
+      "email": "son.dinh@example.com",
+      "role": "manager",
+      "status": "locked",
+      "lastLoginAt": "2026-12-02T09:30:00+07:00",
+      "hasCustomPermissions": false
+    },
+    {
+      "id": "4",
+      "fullName": "Lê Hữu Nam",
+      "email": "nam.le@example.com",
+      "role": "sales",
+      "status": "active",
+      "lastLoginAt": "2026-12-23T20:48:00+07:00",
+      "hasCustomPermissions": true
+    },
+    {
+      "id": "5",
+      "fullName": "Tạ Ngọc Diệp",
+      "email": "diep.ta@example.com",
+      "role": "sales",
+      "status": "active",
+      "lastLoginAt": "2026-12-23T18:02:00+07:00",
+      "hasCustomPermissions": false
+    },
+    {
+      "id": "6",
+      "fullName": "Võ Thành Đạt",
+      "email": "dat.vo@example.com",
+      "role": "warehouse",
+      "status": "active",
+      "lastLoginAt": "2026-12-23T17:36:00+07:00",
+      "hasCustomPermissions": false
+    },
+    {
+      "id": "7",
+      "fullName": "Cao Thùy Linh",
+      "email": "linh.cao@example.com",
+      "role": "customer_service",
+      "status": "active",
+      "lastLoginAt": "2026-12-23T21:03:00+07:00",
+      "hasCustomPermissions": false
+    },
+    {
+      "id": "8",
+      "fullName": "Phan Nhật Quang",
+      "email": "quang.phan@example.com",
+      "role": "marketing",
+      "status": "pending",
+      "lastLoginAt": null,
+      "hasCustomPermissions": false
+    }
+  ],
+  "roles": [
+    {
+      "id": "1",
+      "key": "super_admin",
+      "name": "Superadmin",
+      "description": "Toàn quyền hệ thống. Không thể sửa hoặc xóa.",
+      "permissionCount": 76,
+      "totalPermissions": 76,
+      "managedBy": "Hệ thống"
+    },
+    {
+      "id": "2",
+      "key": "manager",
+      "name": "Quản lý cửa hàng",
+      "description": "Vận hành toàn bộ cửa hàng, quản lý nhân viên và khách hàng.",
+      "permissionCount": 63,
+      "totalPermissions": 76,
+      "managedBy": "Superadmin"
+    },
+    {
+      "id": "3",
+      "key": "sales",
+      "name": "Nhân viên bán hàng",
+      "description": "Xử lý đơn, tạo vận đơn, trả lời khách.",
+      "permissionCount": 14,
+      "totalPermissions": 76,
+      "managedBy": "Superadmin, Quản lý"
+    },
+    {
+      "id": "4",
+      "key": "warehouse",
+      "name": "Nhân viên kho",
+      "description": "Nhập kho, kiểm kho, giao hàng cho đơn vị vận chuyển.",
+      "permissionCount": 10,
+      "totalPermissions": 76,
+      "managedBy": "Superadmin, Quản lý"
+    },
+    {
+      "id": "5",
+      "key": "customer_service",
+      "name": "Nhân viên CSKH",
+      "description": "Chat, xử lý hoàn hàng và đánh giá.",
+      "permissionCount": 10,
+      "totalPermissions": 76,
+      "managedBy": "Superadmin, Quản lý"
+    },
+    {
+      "id": "6",
+      "key": "marketing",
+      "name": "Nhân viên nội dung",
+      "description": "Bài viết, banner, khuyến mãi.",
+      "permissionCount": 10,
+      "totalPermissions": 76,
+      "managedBy": "Superadmin, Quản lý"
+    }
+  ],
+  "activities": [
+    {
+      "id": "1",
+      "createdAt": "2026-12-24T02:41:00+07:00",
+      "userId": "1",
+      "userName": "Trần Quốc Bảo",
+      "action": "login",
+      "feature": "Hệ thống",
+      "detail": "Superadmin, xác thực 2 lớp"
+    },
+    {
+      "id": "2",
+      "createdAt": "2026-12-23T21:20:00+07:00",
+      "userId": "2",
+      "userName": "Phạm Hoài Linh",
+      "action": "permission",
+      "feature": "Nhân viên & phân quyền",
+      "detail": "Lê Hữu Nam: thêm quyền Xuất file đơn hàng"
+    },
+    {
+      "id": "3",
+      "createdAt": "2026-12-23T20:48:00+07:00",
+      "userId": "4",
+      "userName": "Lê Hữu Nam",
+      "action": "update",
+      "feature": "Đơn hàng",
+      "detail": "PTA-261223-0012: Chờ xác nhận → Đã xác nhận"
+    },
+    {
+      "id": "4",
+      "createdAt": "2026-12-23T17:10:00+07:00",
+      "userId": "6",
+      "userName": "Võ Thành Đạt",
+      "action": "create",
+      "feature": "Tồn kho",
+      "detail": "Phiếu nhập PN-261223-01, 60 sản phẩm"
+    },
+    {
+      "id": "5",
+      "createdAt": "2026-12-23T16:22:00+07:00",
+      "userId": "2",
+      "userName": "Phạm Hoài Linh",
+      "action": "delete",
+      "feature": "Khuyến mãi",
+      "detail": "Mã PTA50"
+    }
+  ],
+  "orders": [
+    {
+      "id": "1",
+      "code": "PTA-261217-0001",
+      "createdAt": "2026-12-17T09:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "qr",
+      "total": 4350000
+    },
+    {
+      "id": "2",
+      "code": "PTA-261217-0002",
+      "createdAt": "2026-12-17T10:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "cod",
+      "total": 3380000
+    },
+    {
+      "id": "3",
+      "code": "PTA-261218-0003",
+      "createdAt": "2026-12-18T11:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "qr",
+      "total": 12400000
+    },
+    {
+      "id": "4",
+      "code": "PTA-261218-0004",
+      "createdAt": "2026-12-18T12:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "card",
+      "total": 10300000
+    },
+    {
+      "id": "5",
+      "code": "PTA-261219-0005",
+      "createdAt": "2026-12-19T13:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "qr",
+      "total": 8250000
+    },
+    {
+      "id": "6",
+      "code": "PTA-261219-0006",
+      "createdAt": "2026-12-19T14:15:00+07:00",
+      "status": "CANCELLED",
+      "paymentMethod": "cod",
+      "total": 2190000
+    },
+    {
+      "id": "7",
+      "code": "PTA-261219-0007",
+      "createdAt": "2026-12-19T15:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "card",
+      "total": 4350000
+    },
+    {
+      "id": "8",
+      "code": "PTA-261220-0008",
+      "createdAt": "2026-12-20T16:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "cod",
+      "total": 7620000
+    },
+    {
+      "id": "9",
+      "code": "PTA-261221-0009",
+      "createdAt": "2026-12-21T17:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "qr",
+      "total": 12430000
+    },
+    {
+      "id": "10",
+      "code": "PTA-261221-0010",
+      "createdAt": "2026-12-21T18:15:00+07:00",
+      "status": "RETURNED",
+      "paymentMethod": "card",
+      "total": 2190000
+    },
+    {
+      "id": "11",
+      "code": "PTA-261222-0011",
+      "createdAt": "2026-12-22T09:15:00+07:00",
+      "status": "COMPLETED",
+      "paymentMethod": "qr",
+      "total": 6950000
+    },
+    {
+      "id": "12",
+      "code": "PTA-261223-0012",
+      "createdAt": "2026-12-23T10:15:00+07:00",
+      "status": "CONFIRMED",
+      "paymentMethod": "qr",
+      "total": 9800000
+    },
+    {
+      "id": "13",
+      "code": "PTA-261223-0013",
+      "createdAt": "2026-12-23T11:15:00+07:00",
+      "status": "PENDING_CONFIRM",
+      "paymentMethod": "cod",
+      "total": 2150000
+    },
+    {
+      "id": "14",
+      "code": "PTA-261223-0014",
+      "createdAt": "2026-12-23T12:15:00+07:00",
+      "status": "SHIPPING",
+      "paymentMethod": "card",
+      "total": 4600000
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "sku": "PTA-JKT-001",
+      "name": "Áo Khoác Dáng Ngắn Cổ Điển",
+      "category": "Áo jacket",
+      "price": 2190000,
+      "stock": 60,
+      "sold": 20
+    },
+    {
+      "id": "2",
+      "sku": "PTA-BLZ-001",
+      "name": "Áo Blazer Dáng Ôm Cổ Điển",
+      "category": "Áo blazer",
+      "price": 2190000,
+      "stock": 136,
+      "sold": 17
+    },
+    {
+      "id": "3",
+      "sku": "PTA-DAI-001",
+      "name": "Áo Khoác Dài Có Mũ",
+      "category": "Áo khoác dài",
+      "price": 1950000,
+      "stock": 163,
+      "sold": 15
+    },
+    {
+      "id": "4",
+      "sku": "PTA-TRE-001",
+      "name": "Áo Trench Coat Hai Hàng Khuy",
+      "category": "Áo trench",
+      "price": 1890000,
+      "stock": 42,
+      "sold": 15
+    },
+    {
+      "id": "5",
+      "sku": "PTA-DAI-002",
+      "name": "Áo Khoác Đa Năng Màu Be Đậm",
+      "category": "Áo khoác dài",
+      "price": 1990000,
+      "stock": 117,
+      "sold": 14
+    }
+  ],
+  "bankAccounts": [
+    {
+      "id": "1",
+      "bank": "Ngân hàng A",
+      "owner": "Chủ tài khoản mẫu",
+      "numberLast4": "0001",
+      "purpose": "Nhận thanh toán QR",
+      "isActive": true
+    },
+    {
+      "id": "2",
+      "bank": "Ngân hàng B",
+      "owner": "Chủ tài khoản mẫu",
+      "numberLast4": "0002",
+      "purpose": "Hoàn tiền cho khách",
+      "isActive": true
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "cod",
+      "name": "Thanh toán khi nhận hàng (COD)",
+      "enabled": true
+    },
+    {
+      "id": "qr",
+      "name": "Chuyển khoản QR",
+      "enabled": true
+    },
+    {
+      "id": "card",
+      "name": "Thẻ tín dụng / ghi nợ",
+      "enabled": true
+    }
+  ],
+  "carriers": [
+    {
+      "id": "1",
+      "name": "Đơn vị vận chuyển A",
+      "isConnected": true,
+      "autoCreate": true,
+      "isActive": true
+    },
+    {
+      "id": "2",
+      "name": "Đơn vị vận chuyển B",
+      "isConnected": false,
+      "autoCreate": false,
+      "isActive": false
+    }
+  ],
+  "shippingFees": [
+    {
+      "id": "1",
+      "method": "Giao tiêu chuẩn",
+      "area": "Toàn quốc",
+      "fee": 30000,
+      "freeFrom": null,
+      "enabled": true
+    },
+    {
+      "id": "2",
+      "method": "Giao nhanh",
+      "area": "Nội thành",
+      "fee": 50000,
+      "freeFrom": null,
+      "enabled": true
+    }
+  ],
+  "sessions": [
+    {
+      "id": "1",
+      "userId": "1",
+      "device": "Chrome, Windows",
+      "lastActiveAt": "2026-12-24T02:50:00+07:00",
+      "isCurrent": true
+    },
+    {
+      "id": "2",
+      "userId": "2",
+      "device": "Chrome, Windows",
+      "lastActiveAt": "2026-12-23T21:15:00+07:00",
+      "isCurrent": false
+    }
+  ],
+  "storeInfo": {
+    "storeName": "PTA Shop",
+    "email": "lienhe@example.com",
+    "address": "Địa chỉ mẫu",
+    "openingHours": "Thứ 2 - Thứ 7, 10:00 - 17:00",
+    "mainHotline": "0900 000 000",
+    "supportHotline": "",
+    "showCallButton": true,
+    "isOpen": true
+  },
+  "securitySettings": {
+    "twoFactorSuperAdmin": true,
+    "twoFactorManager": false,
+    "maxAttempts": 5,
+    "lockMinutes": 15,
+    "idleMinutes": 60,
+    "minPasswordLength": 8
+  }
+}

@@ -3,6 +3,8 @@ import { Button, ConfigProvider, Input, Select, Table, Tabs } from "antd";
 import { adminTheme } from "../../../../shared/styles/theme";
 import PageHeader from "../../../../shared/components/PageHeader/PageHeader";
 import "./index.scss";
+import { useEffect, useState } from "react";
+import { getAccountList, getRoleList } from "../../../../shared/api/super-admin/accountApi";
 
 // Số lượng đang để 0, sau này lấy từ dữ liệu
 const renderTabLabel = (text) => (
@@ -12,6 +14,13 @@ const renderTabLabel = (text) => (
   </>
 );
 
+  const items = [
+    {
+      accounts: [],
+      roles: []
+    }
+  ]
+
 const tabs = [
   { key: "all", label: renderTabLabel("Tất cả") },
   { key: "manager", label: renderTabLabel("Quản lý cửa hàng") },
@@ -20,7 +29,13 @@ const tabs = [
 ];
 
 const columns = [
-  { title: "Tài khoản", dataIndex: "account", key: "account" },
+  { title: "Tài khoản", dataIndex: "account", key: "account", render: (_, accounts) => (
+    <> 
+      <strong>{accounts.fullname}</strong>
+      <div>{accounts.fullname}</div>
+    </>
+  ) 
+  },
   { title: "Vai trò", dataIndex: "role", key: "role" },
   { title: "Quyền", dataIndex: "permission", key: "permission" },
   { title: "Trạng thái", dataIndex: "status", key: "status" },
@@ -29,6 +44,23 @@ const columns = [
 ];
 
 function Accounts() {
+  const [data, setData] = useState(items);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let ignore = false;
+    Promise.all([getAccountList(), getRoleList()])
+      .then(([accounts, roles]) => !ignore && setData({accounts, roles}))
+      .catch(() => !ignore && setError("Không tải được dữ liệu"))
+      .finally(() => !ignore && setIsLoading(false));
+    return () => {
+      ignore = true
+    };
+  }, [])
+
+  console.log(data)
+
   return (
     <ConfigProvider theme={adminTheme}>
       <div className="accounts">

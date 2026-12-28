@@ -39,7 +39,7 @@ export const routes = [
       { index: true, element: <Dashboard /> },
       { path: "*", element: <NotFound /> },
       {
-        path:"/super-admin-adminin/dashboard",
+        path:"/super-admin/dashboard",
         element: <Dashboard />
       },
       {

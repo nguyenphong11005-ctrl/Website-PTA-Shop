@@ -59,7 +59,6 @@ function MenuSider() {
     },
   ];
 
-
   const isSuperAdmin = true;
   
   return (
