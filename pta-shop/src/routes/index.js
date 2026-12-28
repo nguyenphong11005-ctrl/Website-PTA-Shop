@@ -12,6 +12,7 @@ import Delivery from "../pages/admin/super-admin/delivery";
 import Security from "../pages/admin/super-admin/security";
 import Dashboard from "../pages/admin/super-admin/dashboard";
 import Revenue from "../pages/admin/super-admin/revenue";
+import { managerRoutes } from "../pages/admin/manager/routes";
 
 export const routes = [
   // Trang đăng nhập đứng riêng, không dùng khung quản trị
@@ -39,7 +40,7 @@ export const routes = [
       { index: true, element: <Dashboard /> },
       { path: "*", element: <NotFound /> },
       {
-        path:"/super-admin-adminin/dashboard",
+        path:"/super-admin/dashboard",
         element: <Dashboard />
       },
       {
@@ -77,5 +78,13 @@ export const routes = [
     ],
   },
   //end super-admin
+
+  //manager: thêm trang trong pages/admin/manager/routes.js
+  {
+    path: "/manager",
+    element: <AdminLayout area="store" />,
+    children: managerRoutes,
+  },
+  //end manager
   
 ];

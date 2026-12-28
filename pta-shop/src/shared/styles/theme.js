@@ -130,6 +130,38 @@ export const adminTheme = {
   },
 };
 
+// Theme khu cửa hàng (/manager): giống adminTheme, khác màu thanh bên và thêm bảng, thẻ, tab
+export const storeTheme = {
+  ...adminTheme,
+  token: { ...adminTheme.token, fontWeightStrong: 500 },
+  components: {
+    ...adminTheme.components,
+    Menu: {
+      ...adminTheme.components.Menu,
+      itemBg: colors.adminSidebarStore,
+      subMenuItemBg: colors.adminSidebarStore,
+      popupBg: colors.adminSidebarStore,
+      itemHoverBg: colors.adminSidebarStoreHover,
+      itemActiveBg: colors.adminSidebarStoreHover,
+    },
+    Table: {
+      headerBg: colors.adminTableHeader,
+      headerColor: colors.adminMuted,
+      headerSplitColor: "transparent",
+      borderColor: colors.adminTableLine,
+      cellPaddingBlock: 12,
+      cellPaddingInline: 12,
+    },
+    Pagination: {
+      itemActiveBg: colors.primary,
+      itemActiveColor: colors.white,
+      itemActiveColorHover: colors.white,
+    },
+    Card: { headerFontSize: 17, bodyPadding: 20, headerPadding: 20 },
+    Tabs: { titleFontSize: 14, itemColor: colors.adminMuted, itemSelectedColor: colors.heading },
+  },
+};
+
 // Màu chữ và biểu tượng của Alert theo từng loại
 const getAlertConfig = (textColors) => ({
   styles: ({ props }) => {

@@ -1,0 +1,34 @@
+@use "../../styles/variables" as v;
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__image {
+    flex: none;
+    width: 42px;
+    height: 54px;
+    border-radius: 6px;
+    background-color: v.$color-soft;
+    object-fit: cover;
+
+    &--empty {
+      display: grid;
+      place-items: center;
+      color: v.$admin-color-muted;
+    }
+  }
+
+  &__name {
+    display: block;
+    color: v.$color-heading;
+    font-weight: 500;
+  }
+
+  &__note {
+    display: block;
+    color: v.$admin-color-muted;
+    font-size: 12px;
+  }
+}

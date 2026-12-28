@@ -3,11 +3,19 @@
 .layout-default {
   &__content {
     padding: 20px;
+
+    &--store {
+      padding: 24px 28px 48px;
+    }
   }
 
   &__sider {
     min-height: 100vh;
     background-color: v.$admin-color-sidebar-system;
+
+    &--store {
+      background-color: v.$admin-color-sidebar-store;
+    }
   }
 }
 
@@ -64,5 +72,76 @@
     &--collapse {
       margin-right: 10px;
     }
+  }
+}
+
+// Thanh trên của khu cửa hàng
+.header--store {
+  align-items: center;
+  height: 64px;
+  border-bottom-color: v.$admin-color-border;
+  background-color: v.$color-white;
+
+  .header__nav {
+    gap: v.$space;
+    padding: 0 28px;
+  }
+
+  .header__nav-left,
+  .header__nav-right {
+    align-items: center;
+    gap: v.$space;
+  }
+
+  .header__nav-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header__nav-right {
+    display: flex;
+  }
+
+  .header__nav--search {
+    flex: 1;
+    max-width: 380px;
+  }
+}
+
+.header-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: v.$color-heading;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &__avatar {
+    flex: none;
+    background-color: v.$color-primary;
+  }
+
+  &__info {
+    display: none;
+    line-height: 1.35;
+
+    @media (min-width: v.$breakpoint-tablet) {
+      display: block;
+    }
+  }
+
+  &__name {
+    display: block;
+    font-weight: 500;
+  }
+
+  &__role {
+    display: block;
+    color: v.$admin-color-muted;
+    font-size: 12px;
   }
 }

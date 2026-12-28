@@ -1,3 +1,5 @@
+@use "../variables" as v;
+
 .notify {
   box-shadow: var(--ant-box-shadow-secondary);
   background-color: #fff;
@@ -19,5 +21,32 @@
     .notify__menu {
       box-shadow: none;
     }
+  }
+
+  // Bảng thông báo của khu cửa hàng
+  &--store {
+    width: min(390px, calc(100vw - 32px));
+    border: 1px solid v.$admin-color-border;
+    border-radius: v.$radius-large;
+
+    .notify__header {
+      padding: v.$space 20px;
+      border-bottom: 1px solid v.$admin-color-border;
+      color: v.$color-heading;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .notify__body {
+      max-height: 360px;
+      border: 0;
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 32px 20px;
+    color: v.$admin-color-muted;
+    text-align: center;
   }
 }
