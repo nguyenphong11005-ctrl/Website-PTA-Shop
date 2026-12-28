@@ -35,7 +35,7 @@ function FooterTab() {
               className="admin-website__last"
               extra={<span className="admin-xs">Đổi trong Thông tin & hotline.</span>}
             >
-              <Input placeholder="—" readOnly />
+              <Input className="admin-readonly" placeholder="—" readOnly />
             </Form.Item>
           </div>
         </Form>

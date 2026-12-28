@@ -311,3 +311,8 @@ $breakpoint-desktop: 1100px;
   background-color: v.$color-soft;
   color: v.$color-heading;
 }
+
+// Ô chỉ đọc nền xám, chữ vẫn đậm
+.admin-readonly {
+  background-color: v.$color-soft;
+}

@@ -1,21 +1,6 @@
 @use "../../../shared/styles/variables" as v;
 
-.security {
-  &__column {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  &__card {
-    overflow: hidden;
-  }
-
-  &__card-title {
-    margin: 0;
-    font-size: 17px;
-  }
-
+.admin-security {
   &__option {
     display: flex;
     justify-content: space-between;
@@ -24,15 +9,9 @@
     margin-bottom: 12px;
   }
 
-  &__option-name {
-    display: block;
-    font-weight: 500;
-  }
-
-  &__option-note {
-    display: block;
-    color: v.$admin-color-muted;
-    font-size: 12px;
+  &__numbers {
+    margin-top: 18px;
+    margin-bottom: -12px;
   }
 
   &__number {
