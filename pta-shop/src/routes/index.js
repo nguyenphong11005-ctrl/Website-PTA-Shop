@@ -24,6 +24,11 @@ import Shipments from "../pages/admin/shipments";
 import Returns from "../pages/admin/returns";
 import ReturnDetail from "../pages/admin/returns/detail";
 import Transactions from "../pages/admin/transactions";
+import Promotions from "../pages/admin/promotions";
+import Customers from "../pages/admin/customers";
+import CustomerDetail from "../pages/admin/customers/detail";
+import Chat from "../pages/admin/chat";
+import Reviews from "../pages/admin/reviews";
 import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
 
@@ -44,11 +49,11 @@ const adminPages = [
   { path: "categories", permission: "category.view", element: <Categories /> },
   { path: "inventory", permission: "stock.view", element: <Inventory /> },
   { path: "inventory/receipts/:id", permission: "stock.view", element: <InventoryReceipt /> },
-  { path: "promotions", permission: "promotion.view", element: comingSoon("Khuyến mãi") },
-  { path: "customers", permission: "customer.view", element: comingSoon("Khách hàng") },
-  { path: "customers/:id", permission: "customer.view", element: comingSoon("Chi tiết khách hàng") },
-  { path: "chat", permission: "chat.view", element: comingSoon("Chat hỗ trợ") },
-  { path: "reviews", permission: "review.view", element: comingSoon("Đánh giá") },
+  { path: "promotions", permission: "promotion.view", element: <Promotions /> },
+  { path: "customers", permission: "customer.view", element: <Customers /> },
+  { path: "customers/:id", permission: "customer.view", element: <CustomerDetail /> },
+  { path: "chat", permission: "chat.view", element: <Chat /> },
+  { path: "reviews", permission: "review.view", element: <Reviews /> },
   { path: "contents", permission: "content.view", element: comingSoon("Trang nội dung") },
   { path: "contents/new", permission: "content.create", element: comingSoon("Soạn nội dung") },
   { path: "contents/:id", permission: "content.view", element: comingSoon("Soạn nội dung") },
