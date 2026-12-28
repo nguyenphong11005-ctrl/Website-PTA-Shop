@@ -24,20 +24,20 @@ function PromotionDrawer({ open, onClose }) {
     >
       <Form layout="vertical" component="div">
         <Form.Item label="Mã" required extra="Chữ hoa và số, không dấu.">
-          <Input />
+          <Input placeholder="—" />
         </Form.Item>
         <div className="admin-form-grid">
           <Form.Item label="Loại giảm">
             <Select placeholder="Theo phần trăm" />
           </Form.Item>
           <Form.Item label="Mức giảm (%)" required>
-            <Input />
+            <Input placeholder="—" />
           </Form.Item>
           <Form.Item label="Giảm tối đa">
-            <Input />
+            <Input placeholder="—" />
           </Form.Item>
           <Form.Item label="Đơn tối thiểu">
-            <Input />
+            <Input placeholder="—" />
           </Form.Item>
           <Form.Item label="Bắt đầu" required>
             <DatePicker className="admin-promotion-drawer__date" format="DD/MM/YYYY" placeholder="dd/mm/yyyy" />
@@ -46,10 +46,10 @@ function PromotionDrawer({ open, onClose }) {
             <DatePicker className="admin-promotion-drawer__date" format="DD/MM/YYYY" placeholder="dd/mm/yyyy" />
           </Form.Item>
           <Form.Item label="Tổng lượt dùng">
-            <Input />
+            <Input placeholder="—" />
           </Form.Item>
           <Form.Item label="Lượt dùng mỗi khách">
-            <Input />
+            <Input placeholder="—" />
           </Form.Item>
         </div>
         <Form.Item label="Áp dụng cho">
