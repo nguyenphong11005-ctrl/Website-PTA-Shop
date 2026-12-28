@@ -41,12 +41,10 @@ function InfoPayment() {
   const canUpdate = can("bank_account.update");
   const [isAdding, setIsAdding] = useState(false);
 
-  const actions = canUpdate
-    ? [
-        { key: "edit", label: "Sửa", icon: <EditOutlined /> },
-        { key: "delete", label: "Xóa", icon: <DeleteOutlined />, danger: true },
-      ]
-    : [];
+  const actions = [
+    { key: "edit", label: "Sửa", icon: <EditOutlined /> },
+    { key: "delete", label: "Xóa", icon: <DeleteOutlined />, danger: true },
+  ];
 
   const accountColumns = [
     { title: "Ngân hàng", dataIndex: "bank", key: "bank" },
@@ -54,14 +52,18 @@ function InfoPayment() {
     { title: "Số tài khoản", dataIndex: "number", key: "number" },
     { title: "Dùng cho", dataIndex: "purpose", key: "purpose" },
     { title: "Trạng thái", dataIndex: "status", key: "status" },
-    { title: "Thao tác", key: "actions", align: "right", render: () => <RowActions actions={actions} /> },
-  ];
+    canUpdate && { title: "Thao tác", key: "actions", align: "right", render: () => <RowActions actions={actions} /> },
+  ].filter(Boolean);
 
   return (
     <div className="admin-payment">
       <PageHeader
         title="Ngân hàng & thanh toán"
-        description="Chỉ Superadmin được thay đổi tài khoản nhận tiền."
+        description={
+          canUpdate
+            ? "Chỉ Superadmin được thay đổi tài khoản nhận tiền."
+            : "Bạn chỉ có quyền xem. Liên hệ Superadmin để đổi tài khoản nhận tiền."
+        }
         actions={
           canUpdate && (
             <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsAdding(true)}>

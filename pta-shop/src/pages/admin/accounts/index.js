@@ -21,8 +21,8 @@ const items = [
 
 const tabs = [
   { key: "all", label: "Tất cả", count: "—" },
-  { key: "manager", label: "Quản lý cửa hàng", count: "—" },
-  { key: "staff", label: "Nhân viên", count: "—" },
+  { key: "manager", label: "Quản lý cửa hàng", count: "—", permission: "manager_account.view" },
+  { key: "staff", label: "Nhân viên", count: "—", permission: "manager_account.view" },
   { key: "locked", label: "Đã khóa", count: "—" },
 ];
 
@@ -101,7 +101,7 @@ function Accounts() {
       />
 
       <ListCard
-        tabs={tabs}
+        tabs={tabs.filter((tab) => can(tab.permission))}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         searchPlaceholder="Tìm tên, email"

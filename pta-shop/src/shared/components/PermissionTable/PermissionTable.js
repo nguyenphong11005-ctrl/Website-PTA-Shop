@@ -1,5 +1,6 @@
 import { Checkbox, Table } from "antd";
-import { PERMISSION_ACTIONS, PERMISSION_GROUPS } from "../../const/permissions";
+import { getFeatureCodes, PERMISSION_ACTIONS, PERMISSION_GROUPS } from "../../const/permissions";
+import usePermission from "../../hooks/usePermission";
 import "./PermissionTable.scss";
 
 // Dòng nhóm trải hết bảng, dòng chức năng có ô tích theo danh sách hành động của nó
@@ -12,14 +13,8 @@ const columnCount = PERMISSION_ACTIONS.length + 2;
 
 const hideInGroup = (row) => (row.isGroup ? { colSpan: 0 } : {});
 
-const renderCheck = (row, action) =>
-  row.actions.includes(action.key) ? (
-    <Checkbox aria-label={`${action.label} ${row.label}`} />
-  ) : (
-    <span className="permission-table__none">–</span>
-  );
-
-const columns = [
+// Chỉ cấp được quyền mình đang có
+const getColumns = (can) => [
   {
     title: "Chức năng",
     key: "feature",
@@ -32,26 +27,35 @@ const columns = [
     key: action.key,
     align: "center",
     onCell: hideInGroup,
-    render: (_, row) => !row.isGroup && renderCheck(row, action),
+    render: (_, row) => {
+      if (row.isGroup) return null;
+      if (!row.actions.includes(action.key)) return <span className="permission-table__none">–</span>;
+      return <Checkbox aria-label={`${action.label} ${row.label}`} disabled={!can(`${row.key}.${action.key}`)} />;
+    },
   })),
   {
     title: "Tất cả",
     key: "all",
     align: "center",
     onCell: hideInGroup,
-    render: (_, row) => !row.isGroup && <Checkbox aria-label={`Tất cả ${row.label}`} />,
+    render: (_, row) =>
+      !row.isGroup && (
+        <Checkbox aria-label={`Tất cả ${row.label}`} disabled={!getFeatureCodes(row).every(can)} />
+      ),
   },
 ];
 
 function PermissionTable() {
+  const { can } = usePermission();
+
   return (
     <div className="permission-table">
       <Table
-        columns={columns}
+        columns={getColumns(can)}
         dataSource={rows}
         rowKey="key"
         size="small"
-        styles={{ body: { cell: { paddingBlock: 10 } } }}
+        styles={{ body: { cell: { paddingBlock: 9 } } }}
         pagination={false}
         scroll={{ x: 900 }}
       />

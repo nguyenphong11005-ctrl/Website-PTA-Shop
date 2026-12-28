@@ -24,6 +24,7 @@ function ProductForm() {
   const { id } = useParams();
   const { can } = usePermission();
   const isEdit = Boolean(id);
+  const canSave = can(isEdit ? "product.update" : "product.create");
 
   return (
     <div className="admin-product-form">
@@ -40,7 +41,7 @@ function ProductForm() {
             <Button href="/" target="_blank">
               Xem trên website
             </Button>
-            {can(isEdit ? "product.update" : "product.create") && <Button type="primary">Lưu sản phẩm</Button>}
+            {canSave && <Button type="primary">Lưu sản phẩm</Button>}
           </>
         }
       />
@@ -58,7 +59,7 @@ function ProductForm() {
             </Card>
 
             <Card title={<h2>Hình ảnh</h2>}>
-              <button type="button" className="admin-product-form__upload">
+              <button type="button" className="admin-product-form__upload" disabled={!canSave}>
                 <FileImageOutlined />
                 Thêm ảnh
               </button>
@@ -71,13 +72,13 @@ function ProductForm() {
               <div className="admin-product-form__options">
                 <div>
                   <span className="admin-product-form__label">Màu sắc</span>
-                  <button type="button" className="admin-link">
+                  <button type="button" className="admin-link" disabled={!canSave}>
                     Thêm màu
                   </button>
                 </div>
                 <div>
                   <span className="admin-product-form__label">Size</span>
-                  <button type="button" className="admin-link">
+                  <button type="button" className="admin-link" disabled={!canSave}>
                     Thêm size
                   </button>
                 </div>
