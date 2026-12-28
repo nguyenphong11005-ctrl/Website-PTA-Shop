@@ -13,6 +13,9 @@ import Delivery from "../pages/admin/delivery";
 import Security from "../pages/admin/security";
 import Dashboard from "../pages/admin/dashboard";
 import Revenue from "../pages/admin/revenue";
+import Products from "../pages/admin/products";
+import ProductForm from "../pages/admin/products/form";
+import Categories from "../pages/admin/categories";
 import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
 
@@ -27,10 +30,10 @@ const adminPages = [
   { path: "returns", permission: "return.view", element: comingSoon("Hoàn hàng") },
   { path: "returns/:id", permission: "return.view", element: comingSoon("Duyệt hoàn hàng") },
   { path: "transactions", permission: "transaction.view", element: comingSoon("Giao dịch ngân hàng") },
-  { path: "products", permission: "product.view", element: comingSoon("Sản phẩm") },
-  { path: "products/new", permission: "product.create", element: comingSoon("Thêm sản phẩm") },
-  { path: "products/:id", permission: "product.view", element: comingSoon("Sửa sản phẩm") },
-  { path: "categories", permission: "category.view", element: comingSoon("Danh mục") },
+  { path: "products", permission: "product.view", element: <Products /> },
+  { path: "products/new", permission: "product.create", element: <ProductForm /> },
+  { path: "products/:id", permission: "product.view", element: <ProductForm /> },
+  { path: "categories", permission: "category.view", element: <Categories /> },
   { path: "inventory", permission: "stock.view", element: comingSoon("Tồn kho") },
   { path: "inventory/receipts/:id", permission: "stock.view", element: comingSoon("Phiếu nhập kho") },
   { path: "promotions", permission: "promotion.view", element: comingSoon("Khuyến mãi") },

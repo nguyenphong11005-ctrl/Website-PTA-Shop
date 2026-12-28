@@ -1,0 +1,24 @@
+@use "../../styles/variables" as v;
+
+.text-editor {
+  border: 1px solid v.$color-input-border;
+  border-radius: v.$radius;
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 6px 8px;
+    border-bottom: 1px solid v.$admin-color-border;
+  }
+
+  &__tool {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  &__input {
+    padding: 16px 18px;
+  }
+}

@@ -218,3 +218,46 @@ $breakpoint-desktop: 1100px;
 .admin-sel {
   height: 40px;
 }
+
+.admin-label {
+  font-weight: 500;
+}
+
+.admin-label .admin-required {
+  margin-left: 3px;
+  color: v.$color-error;
+}
+
+// Khung ghi chú nền xám
+.admin-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: v.$radius;
+  background-color: v.$color-soft;
+  font-size: 13.5px;
+}
+
+.admin-modal {
+  padding: 0 !important;
+
+  &__header {
+    margin: 0 !important;
+    padding: 18px 22px !important;
+    border-bottom: 1px solid v.$admin-color-border !important;
+  }
+
+  &__body {
+    padding: 20px 22px !important;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2px;
+    margin: 0 !important;
+    padding: 14px 22px !important;
+    border-top: 1px solid v.$admin-color-border !important;
+  }
+}

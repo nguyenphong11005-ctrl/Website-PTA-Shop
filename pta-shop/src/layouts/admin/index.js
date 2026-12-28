@@ -20,6 +20,26 @@ const tableConfig = {
 // Bảng và ô chọn chưa có dữ liệu thì hiện "—"
 const renderEmpty = () => <span className="admin-muted">—</span>;
 
+// Form: nhãn 13px, dấu * nằm sau nhãn
+const formConfig = {
+  classNames: { label: "admin-label" },
+  requiredMark: (label, { required }) => (
+    <>
+      {label}
+      {required && <span className="admin-required">*</span>}
+    </>
+  ),
+};
+
+const modalConfig = {
+  classNames: {
+    container: "admin-modal",
+    header: "admin-modal__header",
+    body: "admin-modal__body",
+    footer: "admin-modal__footer",
+  },
+};
+
 function SiderContent() {
   return (
     <>
@@ -38,7 +58,14 @@ function AdminLayout() {
   const [menuPath, setMenuPath] = useState("");
 
   return (
-    <ConfigProvider theme={adminTheme} alert={adminAlert} table={tableConfig} renderEmpty={renderEmpty}>
+    <ConfigProvider
+      theme={adminTheme}
+      alert={adminAlert}
+      table={tableConfig}
+      renderEmpty={renderEmpty}
+      form={formConfig}
+      modal={modalConfig}
+    >
       <Layout className={styles.layout}>
         <Sider className="layout-default__sider" theme="light" width={252}>
           <SiderContent />

@@ -1,0 +1,11 @@
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+
+  &__button {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+}

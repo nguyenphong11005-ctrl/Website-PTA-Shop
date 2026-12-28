@@ -79,6 +79,7 @@ export const adminTheme = {
     ...commonToken,
     colorBorderSecondary: colors.adminBorder,
     colorTextSecondary: colors.adminMuted,
+    colorTextPlaceholder: colors.adminMuted,
     colorWarning: colors.adminWarning,
     colorInfo: colors.adminInfo,
     colorInfoBg: colors.infoSoft,
@@ -154,6 +155,12 @@ export const adminTheme = {
       horizontalMargin: "0",
     },
     Modal: { titleFontSize: 17 },
+    Form: {
+      labelFontSize: 13,
+      labelColor: colors.heading,
+      verticalLabelPadding: "0 0 5px",
+      itemMarginBottom: 12,
+    },
   },
 };
 

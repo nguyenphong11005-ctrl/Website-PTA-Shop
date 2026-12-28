@@ -5,8 +5,9 @@ import {
   RollbackOutlined,
   WalletOutlined,
 } from "@ant-design/icons";
-import { Button, Card, Select, Table } from "antd";
+import { Button, Card, Table } from "antd";
 import BarChart from "../../../shared/components/BarChart/BarChart";
+import FilterSelect from "../../../shared/components/FilterSelect/FilterSelect";
 import PageHeader from "../../../shared/components/PageHeader/PageHeader";
 import StatCard from "../../../shared/components/StatCard/StatCard";
 import usePermission from "../../../shared/hooks/usePermission";
@@ -55,10 +56,10 @@ function Revenue() {
         <Card styles={{ body: { padding: "14px 20px" } }}>
           <div className="admin-revenue__filters">
             <span className="admin-strong">Khoảng thời gian</span>
-            <Select className="admin-sel admin-revenue__range" placeholder="—" />
-            <Select className="admin-sel admin-revenue__group" placeholder="Theo ngày" />
-            <Select className="admin-sel admin-revenue__category" placeholder="Mọi danh mục" />
-            <Select className="admin-sel admin-revenue__method" placeholder="Mọi hình thức thanh toán" />
+            <FilterSelect width={226} label="—" aria-label="Khoảng thời gian" />
+            <FilterSelect width={125} label="Theo ngày" />
+            <FilterSelect width={196} label="Mọi danh mục" />
+            <FilterSelect width={214} label="Mọi hình thức thanh toán" />
           </div>
         </Card>
 

@@ -5,7 +5,7 @@ import "./ListCard.scss";
 const PAGE_SIZE = 10;
 
 const getTotalText = (page, pageSize, total, unit) => {
-  if (total === 0) return `Hiển thị 0 ${unit}`;
+  if (total === 0) return `Hiển thị — ${unit}`;
   const from = (page - 1) * pageSize + 1;
   return `Hiển thị ${from}–${Math.min(page * pageSize, total)} trong ${total} ${unit}`;
 };
@@ -28,7 +28,7 @@ function ListCard({
   rowKey = "id",
   rowSelection,
   loading = false,
-  emptyText = "Chưa có dữ liệu",
+  emptyText = "—",
   unit = "dòng",
   pagination,
   minWidth = 900,
