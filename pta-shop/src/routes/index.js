@@ -32,6 +32,8 @@ import Reviews from "../pages/admin/reviews";
 import Contents from "../pages/admin/contents";
 import ContentForm from "../pages/admin/contents/form";
 import Website from "../pages/admin/website";
+import RolePermissions from "../pages/admin/role/permissions";
+import AuditLog from "../pages/admin/auditLog";
 import ComingSoon from "../shared/components/ComingSoon/ComingSoon";
 import RequirePermission from "../shared/components/RequirePermission/RequirePermission";
 
@@ -64,8 +66,8 @@ const adminPages = [
   { path: "account", permission: "staff.view", element: <Accounts /> },
   { path: "account/:id/permissions", permission: "staff.grant", element: <AccountPermissions /> },
   { path: "role", permission: "staff.view", element: <Role /> },
-  { path: "role/:id/permissions", permission: "staff.grant", element: comingSoon("Phân quyền vai trò") },
-  { path: "audit-log", permission: "audit_log.view", element: comingSoon("Nhật ký hoạt động") },
+  { path: "role/:id/permissions", permission: "staff.grant", element: <RolePermissions /> },
+  { path: "audit-log", permission: "audit_log.view", element: <AuditLog /> },
   { path: "info", permission: "store_config.view", element: <InfoWeb /> },
   { path: "payment", permission: "bank_account.view", element: <InfoPayment /> },
   { path: "delivery", permission: "store_config.view", element: <Delivery /> },
