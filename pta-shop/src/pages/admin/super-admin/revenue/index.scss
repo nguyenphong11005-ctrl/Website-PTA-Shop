@@ -1,0 +1,39 @@
+@use "../../../../shared/styles/variables" as v;
+
+.revenue {
+  &__section {
+    margin-bottom: 20px;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__filters-label {
+    font-weight: 500;
+  }
+
+  &__select {
+    min-width: 160px;
+  }
+
+  &__card {
+    height: 100%;
+  }
+
+  &__card-title {
+    margin: 0;
+    color: v.$color-heading;
+    font-size: 17px;
+  }
+
+  &__chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 260px;
+  }
+}

@@ -40,7 +40,7 @@ function Notify() {
 
   return (
     <Dropdown
-      menu={{ items }}
+      menu={{ items, className: "notify__menu" }}
       trigger={["click"]}
       popupRender={(menu) => (
         <>

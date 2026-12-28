@@ -6,5 +6,5 @@ export const ROLES = {
   WAREHOUSE: "warehouse",
   MANAGER: "manager",
   OWNER: "owner",
-  SYSTEM_ADMIN: "system_admin",
+  SUPER_ADMIN: "super_admin",
 };

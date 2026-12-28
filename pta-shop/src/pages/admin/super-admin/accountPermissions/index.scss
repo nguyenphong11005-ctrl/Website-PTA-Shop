@@ -1,0 +1,45 @@
+@use "../../../../shared/styles/variables" as v;
+
+.account-permissions {
+  &__breadcrumb {
+    margin-bottom: 8px;
+  }
+
+  &__summary,
+  &__panel {
+    border: 1px solid v.$admin-color-border;
+    border-radius: v.$radius-large;
+    background-color: v.$color-white;
+  }
+
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$space;
+    margin-bottom: v.$space;
+    padding: 12px v.$space;
+  }
+
+  &__account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__label {
+    display: block;
+    color: v.$admin-color-muted;
+    font-size: 12px;
+  }
+
+  &__value {
+    display: block;
+    font-weight: 500;
+  }
+
+  &__panel {
+    overflow: hidden;
+  }
+}

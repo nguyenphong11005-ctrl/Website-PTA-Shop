@@ -1,12 +1,13 @@
 import { ConfigProvider, Layout } from "antd";
 import MenuSider from "../../shared/const/adminMenu";
 import { adminTheme } from "../../shared/styles/theme";
-import { MenuFoldOutlined, SearchOutlined } from "@ant-design/icons";
+import { MenuFoldOutlined } from "@ant-design/icons";
 import Notify from "./notify";
 import { useState } from "react";
 import "../../shared/styles/admin/admin.scss";
 import SearchAdmin from "./search";
-const { Footer, Sider, Content } = Layout;
+import { Outlet } from "react-router";
+const { Sider, Content } = Layout;
 
 function AdminLayout() {
   
@@ -44,8 +45,9 @@ return (
             </div>
           </div>
         </header>
-        <Content className="layout-default__content">Content</Content>
-        <Footer >Footer</Footer>
+        <Content className="layout-default__content">
+          <Outlet />
+        </Content>
       </Layout>
     </Layout>
   );
